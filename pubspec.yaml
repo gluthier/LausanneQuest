@@ -1,5 +1,5 @@
 name: lausanne_quest
-description: "A new Flutter project."
+description: "Lausanne quest, location-based game through the city"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

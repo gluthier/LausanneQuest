@@ -1,6 +1,6 @@
 # lausanne_quest
 
-A new Flutter project.
+Lausanne quest, location-based game through the city
 
 ## Getting Started
 
