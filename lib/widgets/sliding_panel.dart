@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
+import './mapbox_demo.dart';
+import './demo_map.dart';
+
 class CustomSlidingPanel extends StatelessWidget {
   const CustomSlidingPanel({super.key});
 
@@ -23,14 +26,16 @@ class CustomSlidingPanel extends StatelessWidget {
           ),
         ),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text("This is the Widget behind the sliding panel"),
-          ],
-        ),
-      ),
+      body: DemoMap()
+      // Center(
+      //   child: MapboxDemo()
+      //   // Column(
+      //   //   mainAxisAlignment: MainAxisAlignment.center,
+      //   //   children: <Widget>[
+      //   //     const Text("This is the Widget behind the sliding panel"),
+      //   //   ],
+      //   // ),
+      // ),
     );
   }
 }
