@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:lausanne_quest/geolocation/geolocation_api/geolocation_geolocator_api.dart';
+import 'package:lausanne_quest/geolocation/api/geolocation_geolocator_api.dart';
 import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
 
 import 'panels/home_panel.dart';

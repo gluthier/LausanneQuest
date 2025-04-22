@@ -1,5 +1,5 @@
 import '../models/geolocation.dart';
-import '../geolocation_api/geolocation_api.dart';
+import '../api/geolocation_api.dart';
 
 enum GeolocationAccuracy { lowest, low, medium, high, best, bestForNavigation, reduced }
 
