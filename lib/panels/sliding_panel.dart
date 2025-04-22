@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
-import '../widgets/demo_map.dart';
+import '../views/geolocation_view.dart';
 
 class CustomSlidingPanel extends StatelessWidget {
   const CustomSlidingPanel({super.key});

@@ -1,26 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:lausanne_quest/geolocation_api/geolocation_geolocator_api.dart';
+import 'package:lausanne_quest/repository/geolocation_repository.dart';
 
 import 'panels/home_panel.dart';
 
 Future main() async {
   // To load the .env file contents into dotenv.
-  await dotenv.load(fileName: ".env");
+  // await dotenv.load(fileName: ".env");
 
-  runApp(const MyApp());
+  runApp(MyApp(
+    geolocationRepository: GeolocationRepository(
+        geolocationAPI: GeolocationGeolocatorAPI(accuracy: GeolocationAccuracy.high, distanceFilter: 50)
+    ),
+  ));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key, required this.geolocationRepository});
+
+  final GeolocationRepository geolocationRepository;
 
   @override
+  State<MyApp> createState() => _AppState();
+}
+
+class _AppState extends State<MyApp> {
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Lausanne Quest',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
+    return RepositoryProvider.value(
+      value: widget.geolocationRepository,
+      child: MaterialApp(
+        title: 'Lausanne Quest',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
+        home: const MyHomePage(title: 'Lausanne Quest'),
       ),
-      home: const MyHomePage(title: 'Lausanne Quest'),
     );
   }
 }
