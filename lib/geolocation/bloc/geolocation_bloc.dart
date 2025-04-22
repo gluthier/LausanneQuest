@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import '../repository/geolocation_repository.dart';
+import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
 
 part 'geolocation_event.dart';
 part 'geolocation_state.dart';

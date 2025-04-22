@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lausanne_quest/bloc/geolocation_bloc.dart';
-import 'package:lausanne_quest/repository/geolocation_repository.dart';
-import 'package:lausanne_quest/widgets/geolocation.dart';
+import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
+import 'package:lausanne_quest/geolocation/widgets/geolocation.dart';
+import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
 import 'package:provider/provider.dart';
 
 class DemoMap extends StatelessWidget {

@@ -1,5 +1,5 @@
 import 'package:geolocator/geolocator.dart';
-import 'package:lausanne_quest/repository/geolocation_repository.dart';
+import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
 import '../models/geolocation.dart';
 import 'geolocation_api.dart';
 
