@@ -1,63 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:lausanne_quest/geolocation/api/geolocation_geolocator_api.dart';
+import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
 import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
-
+import 'package:lausanne_quest/permission/api/permission_handler_api.dart';
+import 'package:lausanne_quest/permission/bloc/permission_bloc.dart';
+import 'package:lausanne_quest/permission/repository/permission_repository.dart';
+import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
 import 'panels/home_panel.dart';
 
 Future main() async {
   // To load the .env file contents into dotenv.
   // await dotenv.load(fileName: ".env");
 
-  runApp(MyApp(
-    geolocationRepository: GeolocationRepository(
-        geolocationAPI: GeolocationGeolocatorAPI(accuracy: GeolocationAccuracy.high, distanceFilter: 50)
-    ),
-  ));
+  runApp(MyApp());
 }
 
-class MyApp extends StatefulWidget {
-  const MyApp({super.key, required this.geolocationRepository});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
-  final GeolocationRepository geolocationRepository;
-
-  @override
-  State<MyApp> createState() => _AppState();
-}
-
-class _AppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider.value(
-      value: widget.geolocationRepository,
-      child: MaterialApp(
-        title: 'Lausanne Quest',
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-        ),
-        home: const MyHomePage(title: 'Lausanne Quest'),
+    return MaterialApp(
+      title: 'Lausanne Quest',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
       ),
+      home: MyHomePage(title: 'Lausanne Quest'),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
+class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key, required this.title});
 
   final String title;
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        // backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
+        title: Text(title),
       ),
       body: HomePanel(),
     );

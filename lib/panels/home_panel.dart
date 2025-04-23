@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lausanne_quest/permission/api/permission_handler_api.dart';
+import 'package:lausanne_quest/permission/repository/permission_repository.dart';
 
 import '../panels/start_panel.dart';
 import '../panels/credits_panel.dart';
@@ -48,7 +50,11 @@ class HomePanel extends StatelessWidget {
                         // Start button logic
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const StartPanel()),
+                          MaterialPageRoute(
+                              builder: (context) => StartPanel(
+                                  permissionRepository: PermissionRepository(permissionAPI: PermissionHandlerAPI())
+                              )
+                          ),
                         );
                       },
                       style: ElevatedButton.styleFrom(

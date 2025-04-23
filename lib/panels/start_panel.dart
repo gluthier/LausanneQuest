@@ -1,40 +1,103 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lausanne_quest/permission/bloc/permission_bloc.dart';
+import 'package:lausanne_quest/permission/repository/permission_repository.dart';
+import 'package:lausanne_quest/permission/widgets/permission_button.dart';
 import '../panels/sliding_panel.dart';
 
 class StartPanel extends StatelessWidget {
-  const StartPanel({super.key});
+  const StartPanel({super.key, required this.permissionRepository});
+
+  final PermissionRepository permissionRepository;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Explications')),
-      body: Center(
-        child: Column(
-          children: <Widget>[
-            const Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat. Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim. Pellentesque congue. Ut in risus volutpat libero pharetra tempor. Cras vestibulum bibendum augue. Praesent egestas leo in pede. Praesent blandit odio eu enim. Pellentesque sed dui ut augue blandit sodales. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aliquam nibh. Mauris ac mauris sed pede pellentesque fermentum. Maecenas adipiscing ante non diam sodales hendrerit. '),
-            ElevatedButton(
-              onPressed: () {
-                // Start button logic
+      body: BlocProvider<PermissionBloc>(
+        create: (context) => PermissionBloc(permissionRepository: permissionRepository),
+        child: BlocBuilder<PermissionBloc, PermissionState>(
+          builder: (context, state) {
+            switch(state.status) {
+              case PermissionStatus.loading:
+                return Center(
+                  child: CircularProgressIndicator(),
+                );
+              case PermissionStatus.granted:
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => const CustomSlidingPanel()),
                 );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.lightGreen,
-                padding: EdgeInsets.symmetric(horizontal: 60, vertical: 15),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              child: Text(
-                'Commencer',
-                style: TextStyle(fontSize: 18, color: Colors.black),
-              ),
-            ),
-          ],
-        )
+
+                return Center(
+                  child: CircularProgressIndicator(),
+                );
+              case PermissionStatus.denied:
+                return Center(
+                  child: Column(
+                    children: <Widget>[
+                      Text("Permission d'accès au GPS refusée! Veuillez acceptez les permissions pour continuer."),
+                      PermissionRequestButton(text: "Commencer", permissionType: PermissionType.locationWhenInUse),
+                    ],
+                  ),
+                );
+              case PermissionStatus.permanentlyDenied:
+                return Center(
+                  child: Column(
+                    children: <Widget>[
+                      Text("Permission d'accès au GPS refusée! Veuillez acceptez les permissions pour continuer."),
+                      PermissionRequestButton(text: "Commencer", permissionType: PermissionType.locationWhenInUse),
+                    ],
+                  ),
+                );
+              case PermissionStatus.restricted:
+                return Center(
+                  child: Column(
+                    children: <Widget>[
+                      Text("Permission d'accès au GPS restreinte! Veuillez acceptez les permissions pour continuer."),
+                      PermissionRequestButton(text: "Commencer", permissionType: PermissionType.locationWhenInUse),
+                    ],
+                  ),
+                );
+              case PermissionStatus.limited:
+                return Center(
+                  child: Column(
+                    children: <Widget>[
+                      Text("Permission d'accès au GPS limitée! Veuillez acceptez les permissions pour continuer."),
+                      PermissionRequestButton(text: "Commencer", permissionType: PermissionType.locationWhenInUse),
+                    ],
+                  ),
+                );
+              case PermissionStatus.provisional:
+                return Center(
+                  child: Column(
+                    children: <Widget>[
+                      Text("Permission d'accès au GPS provisoire! Veuillez acceptez les permissions pour continuer."),
+                      PermissionRequestButton(text: "Commencer", permissionType: PermissionType.locationWhenInUse),
+                    ],
+                  ),
+                );
+              case PermissionStatus.failure:
+                return Center(
+                  child: Column(
+                    children: <Widget>[
+                      Text("Erreur lors de la demande d'accès au GPS! Veuillez acceptez les permissions pour continuer."),
+                      PermissionRequestButton(text: "Commencer", permissionType: PermissionType.locationWhenInUse),
+                    ],
+                  ),
+                );
+              case PermissionStatus.unknown:
+                return Center(
+                  child: Column(
+                    children: <Widget>[
+                      Text("Veuillez acceptez les permissions pour continuer."),
+                      PermissionRequestButton(text: "Commencer", permissionType: PermissionType.locationWhenInUse),
+                    ],
+                  ),
+                );
+            }
+          },
+        ),
       ),
     );
   }

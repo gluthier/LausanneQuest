@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
 import 'package:lausanne_quest/geolocation/widgets/geolocation.dart';
 import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
+import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
 import 'package:provider/provider.dart';
 
 class DemoMap extends StatelessWidget {
@@ -11,10 +12,12 @@ class DemoMap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => GeolocationBloc(
-        geolocationRepository: context.read<GeolocationRepository>()
-      )..add(const GeolocationSubscriptionRequested()),
-      child: const GeolocationView(),
+        create: (context) => GeolocationBloc(
+            geolocationRepository: GeolocationRepository(
+                geolocationAPI: GeolocationGeolocatorAPI(accuracy: GeolocationAccuracy.high, distanceFilter: 50)
+            ),
+        )..add(const GeolocationSubscriptionRequested()),
+        child: const GeolocationView(),
     );
   }
 }
