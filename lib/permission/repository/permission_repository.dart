@@ -8,5 +8,9 @@ class PermissionRepository {
 
   final PermissionAPI _permissionAPI;
 
-  Future<Permission> requestPermission(PermissionType permissionType) => _permissionAPI.requestPermission(permissionType);
+  Future<Permission> requestPermission(PermissionType permissionType) =>
+      _permissionAPI.requestPermission(permissionType);
+
+  Future<Permission> checkPermissionStatus(PermissionType permissionType) =>
+      _permissionAPI.checkPermissionStatus(permissionType);
 }

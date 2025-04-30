@@ -38,4 +38,25 @@ class PermissionHandlerAPI extends PermissionAPI {
       return Permission(permissionType: permissionType, permissionStatus: PermissionStatus.failure);
     }
   }
+
+  @override
+  Future<Permission> checkPermissionStatus(PermissionType permissionType) async {
+    try {
+      final permission_handler.Permission permission =
+          mapPermissionType(permissionType);
+      // Query the OS for current status without prompting
+      final raw = await permission.status;
+      final status = mapPermissionHandlerStatus(raw);
+      return Permission(
+        permissionType: permissionType,
+        permissionStatus: status,
+      );
+    } catch (e) {
+      print('Error checking permission status: $e');
+      return Permission(
+        permissionType: permissionType,
+        permissionStatus: PermissionStatus.failure,
+      );
+    }
+  }
 }

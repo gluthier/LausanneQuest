@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:lausanne_quest/permission/api/permission_handler_api.dart';
 import 'package:lausanne_quest/permission/repository/permission_repository.dart';
-
-import '../panels/start_panel.dart';
+import 'package:lausanne_quest/permission/bloc/permission_bloc.dart';
+import '../panels/permissions_panel.dart';
 import '../panels/credits_panel.dart';
+import '../panels/rules_panel.dart';
 
 class HomePanel extends StatelessWidget {
   const HomePanel({super.key});
@@ -26,40 +27,47 @@ class HomePanel extends StatelessWidget {
           Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Title bar
               Container(
                 width: double.infinity,
                 padding: EdgeInsets.only(top: 60),
-                color: Color.fromRGBO(104, 171, 205, 1.0)
+                color: Color.fromRGBO(104, 171, 205, 1.0),
               ),
-              // Text(
-              //   'Une enquête à travers la ville de Lausanne',
-              //   style: TextStyle(
-              //     fontSize: 26,
-              //     fontWeight: FontWeight.bold,
-              //     color: Colors.white,
-              //   ),
-              // ),
-              // Buttons
               Padding(
                 padding: const EdgeInsets.only(bottom: 80.0),
                 child: Column(
                   children: [
                     ElevatedButton(
-                      onPressed: () {
-                        // Start button logic
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => StartPanel(
-                                  permissionRepository: PermissionRepository(permissionAPI: PermissionHandlerAPI())
-                              )
-                          ),
+                      onPressed: () async {
+                        // Instantiate your repo
+                        final repo = PermissionRepository(
+                          permissionAPI: PermissionHandlerAPI(),
                         );
+                        // Check current status
+                        final status = await repo.checkPermissionStatus(
+                            PermissionType.locationWhenInUse);
+
+                        if (status.permissionStatus == PermissionStatus.granted) {
+                          // Already granted → show rules
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const RulesPage(),
+                            ),
+                          );
+                        } else {
+                          // Not yet granted → ask for permission
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => PermissionsPanel(
+                                permissionRepository: repo,
+                              ),
+                            ),
+                          );
+                        }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.lightGreen,
-                        padding: EdgeInsets.symmetric(horizontal: 60, vertical: 15),
+                        padding:
+                        EdgeInsets.symmetric(horizontal: 60, vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -72,15 +80,15 @@ class HomePanel extends StatelessWidget {
                     SizedBox(height: 20),
                     ElevatedButton(
                       onPressed: () {
-                        // Credits button logic
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const CreditsPanel()),
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                              builder: (_) => const CreditsPanel()),
                         );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.lightGreen.shade100,
-                        padding: EdgeInsets.symmetric(horizontal: 60, vertical: 15),
+                        padding:
+                        EdgeInsets.symmetric(horizontal: 60, vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
