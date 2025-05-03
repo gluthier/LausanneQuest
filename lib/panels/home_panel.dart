@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:lausanne_quest/permission/api/permission_handler_api.dart';
 import 'package:lausanne_quest/permission/repository/permission_repository.dart';
 import 'package:lausanne_quest/permission/bloc/permission_bloc.dart';
-import '../panels/permissions_panel.dart';
-import '../panels/credits_panel.dart';
 import '../panels/rules_panel.dart';
+import '../panels/credits_panel.dart';
 
 class HomePanel extends StatelessWidget {
   const HomePanel({super.key});
@@ -50,14 +49,15 @@ class HomePanel extends StatelessWidget {
                           // Already granted → show rules
                           Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) => const RulesPage(),
+                              builder: (_) =>
+                                  RulesPanel(permissionRepository: repo),
                             ),
                           );
                         } else {
                           // Not yet granted → ask for permission
                           Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) => PermissionsPanel(
+                              builder: (_) => RulesPanel(
                                 permissionRepository: repo,
                               ),
                             ),
