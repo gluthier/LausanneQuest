@@ -13,22 +13,22 @@ class GameRepository {
               "ce crime qui ébranle une institution vieille de plus de six siècles."),
 
       POI(1, "Chapitre 2", "Esplanade de Montbenon", LatLng(46.5200194, 6.625943),
-          "Élucidez le meurtre du Guet de Lausanne."),
+          "Chapitre 2: Élucidez le meurtre du Guet de Lausanne."),
 
       POI(2, "Chapitre 3", "Église Saint-François", LatLng(46.5197556, 6.6333135),
-          "Élucidez le meurtre du Guet de Lausanne."),
+          "Chapitre 3: Élucidez le meurtre du Guet de Lausanne."),
 
       POI(3, "Chapitre 4", "Place de la Palud", LatLng(46.5218374, 6.6330435),
-          "Élucidez le meurtre du Guet de Lausanne."),
+          "Chapitre 4:Élucidez le meurtre du Guet de Lausanne."),
 
       POI(4, "Chapitre 5", "Cathédrale", LatLng(46.5225925, 6.6353315),
-          "Élucidez le meurtre du Guet de Lausanne."),
+          "Chapitre 5: Élucidez le meurtre du Guet de Lausanne."),
 
       POI(5, "Chapitre 6", "Château St-Maire", LatLng(46.5248179, 6.6356812),
-          "Élucidez le meurtre du Guet de Lausanne."),
+          "Chapitre 6: Élucidez le meurtre du Guet de Lausanne."),
 
       POI(6, "Chapitre 7", "Palais de Rumine", LatLng(46.5235105, 6.6337448),
-          "Élucidez le meurtre du Guet de Lausanne.")
+          "Chapitre 7: Élucidez le meurtre du Guet de Lausanne.")
     ];
   }
 }

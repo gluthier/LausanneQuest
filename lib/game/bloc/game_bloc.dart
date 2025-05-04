@@ -1,4 +1,4 @@
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:lausanne_quest/game/model/poi.dart';
 import 'package:lausanne_quest/game/repository/game_repository.dart';
@@ -13,6 +13,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       : _gameRepository = gameRepository,
         super(GameState(POIs: gameRepository.fetchPOIs())) {
     on<POI_IsVisited>(_onPOI_IsVisited);
+    on<ResetGame>(_onResetGame);
   }
 
   void _onPOI_IsVisited(POI_IsVisited event, Emitter<GameState> emit) {
@@ -26,5 +27,12 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     }
 
     emit(GameState(POIs: updatedPOIs));
+  }
+
+  void _onResetGame(ResetGame event, Emitter<GameState> emit) {
+    final resetPOIs = state.POIs.map((poi) =>
+        poi.copyWith(isVisited: false)).toList();
+
+    emit(GameState(POIs: resetPOIs));
   }
 }

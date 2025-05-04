@@ -14,3 +14,7 @@ class POI_IsVisited extends GameEvent {
   @override
   List<Object> get props => [index];
 }
+
+class ResetGame extends GameEvent {
+  const ResetGame();
+}

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:lausanne_quest/game/bloc/game_bloc.dart';
+import 'package:lausanne_quest/game/repository/game_repository.dart';
 import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
 import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
 import 'package:lausanne_quest/permission/api/permission_handler_api.dart';
@@ -13,7 +15,15 @@ Future main() async {
   // To load the .env file contents into dotenv.
   await dotenv.load(fileName: ".env");
 
-  runApp(MyApp());
+  final gameRepository = GameRepository();
+
+  // runApp(MyApp());
+  runApp(
+    BlocProvider(
+      create: (_) => GameBloc(gameRepository: gameRepository),
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {

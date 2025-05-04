@@ -2,65 +2,50 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:lausanne_quest/game/model/poi.dart';
 
 class GeolocationWidget extends StatelessWidget {
   const GeolocationWidget({
     Key? key,
     required this.longitude,
     required this.latitude,
-    required this.poiPoints,
+    required this.pois,
   }): super(key: key);
 
   final double longitude;
   final double latitude;
-  final List<LatLng> poiPoints;
+  final List<POI> pois;
 
   @override
   Widget build(BuildContext context) {
     final mapboxKey = dotenv.env['MAPBOX_KEY'];
-    if (mapboxKey == null) {
-      throw Exception('MAPBOX_KEY is not set in the environment variables');
-    }
-
     final mapboxUsername = dotenv.env['MAPBOX_USERNAME'];
-    if (mapboxUsername == null) {
-      throw Exception(
-        'MAPBOX_USERNAME is not set in the environment variables',
-      );
-    }
-
     final mapboxStyleId = dotenv.env['MAPBOX_STYLE_ID'];
-    if (mapboxStyleId == null) {
-      throw Exception(
-        'MAPBOX_STYLE_ID is not set in the environment variables',
-      );
+
+    if (mapboxKey == null || mapboxUsername == null || mapboxStyleId == null) {
+      throw Exception('Mapbox environment variables are not properly set');
     }
 
     // Add POI points markers
-    List<Marker> markers = poiPoints.asMap().entries.map((entry) {
-      final index = entry.key;
-      final LatLng point = entry.value;
-      final String label = (index + 1).toString();
-
+    List<Marker> markers = pois.map((poi) {
       return Marker(
-        point: point,
-        width: 60,
-        height: 60,
-        child: Row(
+        point: poi.location,
+        width: 70,
+        height: 70,
+        child: Column(
           children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: Colors.deepPurple,
-                backgroundColor: Colors.transparent,
-              ),
-            ),
             Icon(
-              Icons.adjust,
-              color: Colors.deepPurple,
-              size: 40,
+              poi.isVisited ? Icons.check_circle : Icons.adjust,
+              color: poi.isVisited ? Colors.green : Colors.deepPurple,
+              size: 35,
+            ),
+            Text(
+              poi.chapter,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: poi.isVisited ? Colors.green : Colors.deepPurple,
+              ),
             ),
           ],
         ),

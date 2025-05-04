@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
 import 'package:lausanne_quest/geolocation/widgets/geolocation.dart';
 import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
@@ -7,13 +8,7 @@ import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
 import 'package:latlong2/latlong.dart';
 
 class GameMap extends StatelessWidget {
-  const GameMap({
-    super.key,
-    required this.poiPoints
-  });
-
-  final List<LatLng> poiPoints;
-
+  const GameMap({ super.key });
 
   @override
   Widget build(BuildContext context) {
@@ -23,18 +18,13 @@ class GameMap extends StatelessWidget {
                 geolocationAPI: GeolocationGeolocatorAPI(accuracy: GeolocationAccuracy.high, distanceFilter: 50)
             ),
         )..add(const GeolocationSubscriptionRequested()),
-        child: GameMapView(poiPoints: poiPoints),
+        child: GameMapView(),
     );
   }
 }
 
 class GameMapView extends StatelessWidget {
-  const GameMapView({
-    super.key,
-    required this.poiPoints
-  });
-
-  final List<LatLng> poiPoints;
+  const GameMapView({ super.key });
 
   @override
   Widget build(BuildContext context) {
@@ -50,11 +40,15 @@ class GameMapView extends StatelessWidget {
              );
            } else {
              // print("Position: lat:${state.latitude}, long:${state.longitude}");
-             return GeolocationWidget(
-               longitude: state.longitude,
-               latitude: state.latitude,
-               poiPoints: poiPoints,
-            );
+             return BlocBuilder<GameBloc, GameState>(
+               builder: (context, gameState) {
+                 return GeolocationWidget(
+                   longitude: state.longitude,
+                   latitude: state.latitude,
+                   pois: gameState.POIs,
+                 );
+               },
+             );
            }
         }
     );
