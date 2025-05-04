@@ -11,7 +11,7 @@ import 'panels/home_panel.dart';
 
 Future main() async {
   // To load the .env file contents into dotenv.
-  // await dotenv.load(fileName: ".env");
+  await dotenv.load(fileName: ".env");
 
   runApp(MyApp());
 }

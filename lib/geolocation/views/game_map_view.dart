@@ -4,10 +4,16 @@ import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
 import 'package:lausanne_quest/geolocation/widgets/geolocation.dart';
 import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
 import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
-import 'package:provider/provider.dart';
+import 'package:latlong2/latlong.dart';
 
-class DemoMap extends StatelessWidget {
-  const DemoMap({super.key});
+class GameMap extends StatelessWidget {
+  const GameMap({
+    super.key,
+    required this.poiPoints
+  });
+
+  final List<LatLng> poiPoints;
+
 
   @override
   Widget build(BuildContext context) {
@@ -17,13 +23,18 @@ class DemoMap extends StatelessWidget {
                 geolocationAPI: GeolocationGeolocatorAPI(accuracy: GeolocationAccuracy.high, distanceFilter: 50)
             ),
         )..add(const GeolocationSubscriptionRequested()),
-        child: const GeolocationView(),
+        child: GameMapView(poiPoints: poiPoints),
     );
   }
 }
 
-class GeolocationView extends StatelessWidget {
-  const GeolocationView({Key? key}) : super(key: key);
+class GameMapView extends StatelessWidget {
+  const GameMapView({
+    super.key,
+    required this.poiPoints
+  });
+
+  final List<LatLng> poiPoints;
 
   @override
   Widget build(BuildContext context) {
@@ -38,8 +49,12 @@ class GeolocationView extends StatelessWidget {
                child: Text("Error getting geolocation!"),
              );
            } else {
-             print("Position: ${state.longitude}, ${state.latitude}");
-             return GeolocationWidget(longitude: state.longitude, latitude: state.latitude);
+             // print("Position: lat:${state.latitude}, long:${state.longitude}");
+             return GeolocationWidget(
+               longitude: state.longitude,
+               latitude: state.latitude,
+               poiPoints: poiPoints,
+            );
            }
         }
     );

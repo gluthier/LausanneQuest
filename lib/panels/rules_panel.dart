@@ -94,7 +94,7 @@ class RulesPanel extends StatelessWidget {
             if (state.status == PermissionStatus.granted) {
               // Once granted, go straight to the game page
               Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute(builder: (_) => const CustomSlidingPanel()),
+                MaterialPageRoute(builder: (_) => CustomSlidingPanel()),
                     (route) => false,
               );
             }
