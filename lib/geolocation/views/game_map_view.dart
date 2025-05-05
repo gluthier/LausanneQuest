@@ -46,6 +46,7 @@ class GameMapView extends StatelessWidget {
                    longitude: state.longitude,
                    latitude: state.latitude,
                    pois: gameState.POIs,
+                   currentIndex: gameState.currentIndex,
                  );
                },
              );

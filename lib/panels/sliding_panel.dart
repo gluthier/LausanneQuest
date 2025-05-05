@@ -1,33 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
-import 'package:lausanne_quest/game/model/poi.dart';
+import 'package:lausanne_quest/game/repository/game_repository.dart';
 import 'package:lausanne_quest/panels/end_panel.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import 'package:lausanne_quest/geolocation/views/game_map_view.dart';
 
-class CustomSlidingPanel extends StatefulWidget  {
-  CustomSlidingPanel({super.key});
+class CustomSlidingPanel extends StatelessWidget  {
+  const CustomSlidingPanel({super.key});
 
   @override
-  State<CustomSlidingPanel> createState() => _CustomSlidingPanelState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => GameBloc(
+        gameRepository: GameRepository(),
+      ),
+      child: CustomSlidingPanelView(),
+    );
+  }
 }
 
-class _CustomSlidingPanelState extends State<CustomSlidingPanel> {
-  int currentIndex = 0;
-  bool _hasReset = false;
-
-  void _markCurrentPoiAsVisited(BuildContext context, List<POI> pois) {
-    final poi = pois[currentIndex];
-    if (!poi.isVisited) {
-      context.read<GameBloc>().add(POI_IsVisited(poi.index));
-    }
-
-    setState(() {
-      currentIndex = (currentIndex + 1).clamp(0, pois.length);
-    });
-  }
+class CustomSlidingPanelView extends StatelessWidget {
+  const CustomSlidingPanelView({ super.key });
 
   @override
   Widget build(BuildContext context) {
@@ -37,9 +32,9 @@ class _CustomSlidingPanelState extends State<CustomSlidingPanel> {
         builder: (context, state) {
           final pois = state.POIs;
 
-          if (currentIndex >= pois.length) {
-            if (!_hasReset) {
-              _hasReset = true;
+          if (state.currentIndex >= pois.length) {
+            if (!state.hasReset) {
+              context.read<GameBloc>().add(const PrepareForReset());
 
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 context.read<GameBloc>().add(const ResetGame());
@@ -53,7 +48,7 @@ class _CustomSlidingPanelState extends State<CustomSlidingPanel> {
             return const Center(child: CircularProgressIndicator());
           }
 
-          final currentPoi = pois[currentIndex];
+          final currentPoi = pois[state.currentIndex];
 
           return SlidingUpPanel(
             panel: Center(
@@ -64,7 +59,8 @@ class _CustomSlidingPanelState extends State<CustomSlidingPanel> {
                     style: TextStyle(fontSize: 14),
                   ),
                   ElevatedButton(
-                    onPressed: () => _markCurrentPoiAsVisited(context, pois),
+                    onPressed: () => context.read<GameBloc>().add(
+                          POI_IsVisited(currentPoi.index)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.lightGreen.shade100,
                       padding: const EdgeInsets.symmetric(

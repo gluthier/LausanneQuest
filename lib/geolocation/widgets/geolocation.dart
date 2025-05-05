@@ -10,11 +10,13 @@ class GeolocationWidget extends StatelessWidget {
     required this.longitude,
     required this.latitude,
     required this.pois,
+    required this.currentIndex,
   }): super(key: key);
 
   final double longitude;
   final double latitude;
   final List<POI> pois;
+  final int currentIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,8 @@ class GeolocationWidget extends StatelessWidget {
           children: [
             Icon(
               poi.isVisited ? Icons.check_circle : Icons.adjust,
-              color: poi.isVisited ? Colors.green : Colors.deepPurple,
+              color: poi.isVisited ? Colors.green :
+                currentIndex == poi.index ? Colors.red : Colors.blueAccent,
               size: 35,
             ),
             Text(
@@ -44,7 +47,8 @@ class GeolocationWidget extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                color: poi.isVisited ? Colors.green : Colors.deepPurple,
+                color: poi.isVisited ? Colors.green :
+                  currentIndex == poi.index ? Colors.red : Colors.blueAccent,
               ),
             ),
           ],

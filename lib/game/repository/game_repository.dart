@@ -2,6 +2,8 @@ import "package:lausanne_quest/game/model/poi.dart";
 import "package:latlong2/latlong.dart";
 
 class GameRepository {
+  const GameRepository();
+
   List<POI> fetchPOIs() {
     return [
       POI(0, "Chapitre 1", "Le Flon", LatLng(46.520487, 6.6300153),

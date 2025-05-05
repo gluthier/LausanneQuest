@@ -11,8 +11,13 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
   GameBloc({required GameRepository gameRepository})
       : _gameRepository = gameRepository,
-        super(GameState(POIs: gameRepository.fetchPOIs())) {
+        super(GameState(
+          POIs: gameRepository.fetchPOIs(),
+          currentIndex: 0,
+          hasReset: false)) {
+
     on<POI_IsVisited>(_onPOI_IsVisited);
+    on<PrepareForReset>(_onPrepareForReset);
     on<ResetGame>(_onResetGame);
   }
 
@@ -26,13 +31,29 @@ class GameBloc extends Bloc<GameEvent, GameState> {
           updatedPOIs[targetIndex].copyWith(isVisited: true);
     }
 
-    emit(GameState(POIs: updatedPOIs));
+    emit(GameState(
+      POIs: updatedPOIs,
+      currentIndex: state.currentIndex + 1,
+      hasReset: state.hasReset
+    ));
+  }
+
+  void _onPrepareForReset(PrepareForReset event, Emitter<GameState> emit) {
+    emit(GameState(
+        POIs: state.POIs,
+        currentIndex: state.currentIndex,
+        hasReset: true
+    ));
   }
 
   void _onResetGame(ResetGame event, Emitter<GameState> emit) {
     final resetPOIs = state.POIs.map((poi) =>
         poi.copyWith(isVisited: false)).toList();
 
-    emit(GameState(POIs: resetPOIs));
+    emit(GameState(
+        POIs: resetPOIs,
+        currentIndex: 0,
+        hasReset: false
+    ));
   }
 }

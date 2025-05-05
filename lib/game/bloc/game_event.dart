@@ -9,10 +9,15 @@ abstract class GameEvent extends Equatable {
 
 class POI_IsVisited extends GameEvent {
   final int index;
+
   const POI_IsVisited(this.index);
 
   @override
   List<Object> get props => [index];
+}
+
+class PrepareForReset extends GameEvent {
+  const PrepareForReset();
 }
 
 class ResetGame extends GameEvent {
