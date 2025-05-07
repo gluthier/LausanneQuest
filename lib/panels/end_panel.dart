@@ -129,7 +129,7 @@ class _EndPanelState extends State<EndPanel> {
               onPressed: _handleButtonPress,
               style: ElevatedButton.styleFrom(
                 backgroundColor: hasValidated
-                    ? Colors.lightGreen.shade100
+                    ? Colors.lightGreen
                     : Colors.blueAccent,
                 padding:
                 const EdgeInsets.symmetric(horizontal: 60, vertical: 15),
