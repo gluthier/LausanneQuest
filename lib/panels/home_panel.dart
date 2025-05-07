@@ -11,95 +11,97 @@ class HomePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // appBar: AppBar(
+      //   title: const Text('Déroulement du jeu'),
+      //   centerTitle: true,
+      // ),
       body: Stack(
+        fit: StackFit.expand,
         children: [
-          // Background image
+          // Fullscreen background image
           Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               image: DecorationImage(
                 image: AssetImage('assets/lausanne_photo.png'),
                 fit: BoxFit.cover,
               ),
             ),
           ),
-          // Overlay content
+          // Dark overlay for better contrast
+          Container(
+            color: Colors.black.withOpacity(0.2),
+          ),
+          // Foreground content
           Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.only(top: 60),
-                color: Color.fromRGBO(104, 171, 205, 1.0),
+              const Text(
+                'Lausanne Quest',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 42,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                  letterSpacing: 1.2,
+                ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 80.0),
-                child: Column(
-                  children: [
-                    ElevatedButton(
+              const SizedBox(height: 540), // Increased spacing
+              Column(
+                children: [
+                  SizedBox(
+                    width: 240,
+                    child: ElevatedButton(
                       onPressed: () async {
-                        // Instantiate your repo
                         final repo = PermissionRepository(
                           permissionAPI: PermissionHandlerAPI(),
                         );
-                        // Check current status
-                        final status = await repo.checkPermissionStatus(
-                            PermissionType.locationWhenInUse);
 
-                        if (status.permissionStatus == PermissionStatus.granted) {
-                          // Already granted → show rules
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  RulesPanel(permissionRepository: repo),
-                            ),
-                          );
-                        } else {
-                          // Not yet granted → ask for permission
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => RulesPanel(
-                                permissionRepository: repo,
-                              ),
-                            ),
-                          );
-                        }
+                        final status = await repo.checkPermissionStatus(
+                          PermissionType.locationWhenInUse,
+                        );
+
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => RulesPanel(permissionRepository: repo),
+                          ),
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.lightGreen,
-                        padding:
-                        EdgeInsets.symmetric(horizontal: 60, vertical: 15),
+                        padding: const EdgeInsets.symmetric(vertical: 15),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: Text(
+                      child: const Text(
                         'Démarrer',
                         style: TextStyle(fontSize: 18, color: Colors.black),
                       ),
                     ),
-                    SizedBox(height: 20),
-                    ElevatedButton(
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: 240,
+                    child: ElevatedButton(
                       onPressed: () {
                         Navigator.of(context).push(
-                          MaterialPageRoute(
-                              builder: (_) => const CreditsPanel()),
+                          MaterialPageRoute(builder: (_) => const CreditsPanel()),
                         );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.lightGreen.shade100,
-                        padding:
-                        EdgeInsets.symmetric(horizontal: 60, vertical: 15),
+                        padding: const EdgeInsets.symmetric(vertical: 15),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: Text(
+                      child: const Text(
                         'Crédits',
                         style: TextStyle(fontSize: 18, color: Colors.black),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ],
           ),
