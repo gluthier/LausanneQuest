@@ -26,10 +26,6 @@ class RulesPanel extends StatelessWidget {
       'title': 'Dénouement',
       'description': 'Désignez le ou la coupable une fois tous les indices récupérés.',
     },
-    {
-      'title': 'Victoire',
-      'description': 'Si vous élucidez l\'énigme, vous aurez le droit à l\'aveu du coupable.',
-    },
   ];
 
   final PermissionRepository permissionRepository;

@@ -7,30 +7,65 @@ class GameRepository {
   List<POI> fetchPOIs() {
     return [
       POI(0, "Chapitre 1", "Le Flon", LatLng(46.520487, 6.6300153),
-          "Depuis 1405, le guet de la Cathédrale de Lausanne veille sur la ville,"
-              "annonçant les heures de la nuit et surveillant les incendies. Cette"
-              "tradition séculaire est chère aux Lausannois, qui considèrent le guet"
-              "comme une figure emblématique de leur cité.\nLe guet titulaire est retrouvé mort dans le beffroi de la cathédrale. La"
-              "ville est en émoi, et les autorités locales sont déterminées à élucider"
-              "ce crime qui ébranle une institution vieille de plus de six siècles."),
+          "Le corps d'un veilleur du Guet est retrouvé dans une ruelle sombre du "
+              "quartier animé du Flon. Un témoin affirme avoir aperçu une silhouette "
+              "encapuchonnée s'enfuyant précipitamment. Au sol, un vieux billet "
+              "de cinéma avec l'inscription « Montbenon » suggère la piste initiale."
+      ),
 
       POI(1, "Chapitre 2", "Esplanade de Montbenon", LatLng(46.5200194, 6.625943),
-          "Chapitre 2: Élucidez le meurtre du Guet de Lausanne."),
+          "Près de l'ancien Casino, les enquêteurs trouvent une lettre déchirée "
+              "évoquant une dette impayée signée des initiales « M.C. ». Des "
+              "empreintes de pas fraîches conduisent à une confrontation possible "
+              "à l’Église Saint-François. Ici, un premier suspect est identifié : "
+              "Michel Courvoisier, un commerçant endetté ayant eu récemment des "
+              "démêlés avec le veilleur."
+      ),
 
       POI(2, "Chapitre 3", "Église Saint-François", LatLng(46.5197556, 6.6333135),
-          "Chapitre 3: Élucidez le meurtre du Guet de Lausanne."),
+          "Près de l'entrée de l'église, un carnet noir avec les initiales « P.L. » "
+              "est découvert près d'une bougie encore chaude. Des indices contenu s"
+              "dans le carnet mentionnent un rendez-vous secret à la Place de "
+              "la Palud. Un deuxième suspect apparaît : Pierre Lagrange, un ancien "
+              "collègue jaloux du veilleur."
+      ),
 
       POI(3, "Chapitre 4", "Place de la Palud", LatLng(46.5218374, 6.6330435),
-          "Chapitre 4:Élucidez le meurtre du Guet de Lausanne."),
+          "L'horloge animée bloque mystérieusement sur l'heure exacte du crime. "
+              "Au pied de la fontaine, une bague en argent gravée d'un symbole "
+              "étrange renvoie à une secte active autour de la Cathédrale. Un "
+              "troisième suspect potentiel, Catherine Roux, membre connue de ce "
+              "groupe mystérieux, devient centrale à l'enquête."
+      ),
 
       POI(4, "Chapitre 5", "Cathédrale", LatLng(46.5225925, 6.6353315),
-          "Chapitre 5: Élucidez le meurtre du Guet de Lausanne."),
+          "Un fragment de tissu accroché à une gargouille révèle des signes d'une "
+              "lutte violente. Une clé ancienne gravée « St-Maire » découverte "
+              "sur les lieux pointe vers le château voisin. Une lettre anonyme "
+              "évoque également un quatrième suspect : Samuel Valais, historien "
+              "et descendant d'une ancienne famille noble liée au Château St-Maire."
+      ),
 
       POI(5, "Chapitre 6", "Château St-Maire", LatLng(46.5248179, 6.6356812),
-          "Chapitre 6: Élucidez le meurtre du Guet de Lausanne."),
+          "Aux abords du château, un couteau ensanglanté portant les armoiries de "
+              "la famille Valais est découvert. Samuel Valais est aperçu quittant "
+              "précipitamment les lieux, renforçant ainsi les soupçons. Un "
+              "document cacheté trouvé sur place évoque une dette familiale liée "
+              "au Palais de Rumine."
+      ),
 
       POI(6, "Chapitre 7", "Palais de Rumine", LatLng(46.5235105, 6.6337448),
-          "Chapitre 7: Élucidez le meurtre du Guet de Lausanne.")
+          "Dans une salle reculée du Palais de Rumine, une peinture ancienne "
+              "révèle une rivalité féroce entre les familles Valais et Courvoisier, "
+              "remontant à plusieurs générations. À proximité, une lettre "
+              "confidentielle découverte récemment laisse entendre que Catherine "
+              "Roux pourrait être liée à cette ancienne querelle familiale par "
+              "ses propres ancêtres. Enfin, un registre historique dévoile que "
+              "Pierre Lagrange s'intéressait intensément aux archives du Guet, "
+              "cherchant manifestement à dissimuler un passé embarrassant. Ces "
+              "dernières révélations tissent un réseau complexe de mobiles et de "
+              "suspects potentiels."
+      )
     ];
   }
 }

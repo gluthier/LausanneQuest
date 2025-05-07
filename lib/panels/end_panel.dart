@@ -9,8 +9,13 @@ class EndPanel extends StatefulWidget {
 }
 
 class _EndPanelState extends State<EndPanel> {
-  final List<String> suspects = ['Alice', 'Bob', 'Charlie', 'Diana'];
-  final int correctIndex = 2;
+  final List<String> suspects = [
+    'Michel Courvoisier',
+    'Pierre Lagrange',
+    'Catherine Roux',
+    'Samuel Valais' // meurtrier
+  ];
+  final int correctIndex = 3;
   int? selectedIndex;
   String? resultMessage;
   bool hasValidated = false;
@@ -31,7 +36,13 @@ class _EndPanelState extends State<EndPanel> {
         } else {
           hasValidated = true;
           resultMessage = (selectedIndex == correctIndex)
-              ? 'Correct! Vous avez résolu le meurtre.'
+              ? 'Correct! Le meurtrier est bien Samuel Valais, l\'historien '
+              'descendant de l\'ancienne famille noble. Son mobile est puissant : '
+              'régler une vieille dette familiale à travers un acte symbolique, '
+              'vengeur et sanglant. Tous les indices convergent vers lui : le '
+              'couteau aux armoiries familiales retrouvé près du Château St-Maire, '
+              'sa fuite précipitée, et les tensions évoquées par les lettres et '
+              'documents retrouvés au Palais de Rumine.'
               : 'Incorrect, vous n\'avez pas résolu le meurtre.';
         }
       });
