@@ -32,135 +32,153 @@ class RulesPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+
+    final rulesList = ListView.separated(
+      padding: EdgeInsets.only(
+          top: 16.0, left: 16.0, right: 16.0, bottom: isLandscape ? 16.0 : 321.0),
+      itemCount: _gameRules.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      itemBuilder: (context, index) {
+        final rule = _gameRules[index];
+        return Card(
+          elevation: 4,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 8.0,
+              horizontal: 16.0,
+            ),
+            leading: CircleAvatar(
+              backgroundColor: Theme.of(context).primaryColor,
+              child: Text(
+                '${index + 1}',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            title: Text(
+              rule['title']!,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: 4.0),
+              child: Text(
+                rule['description']!,
+                style: const TextStyle(fontSize: 16),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+
+    final gpsPermissionWidget = BlocProvider<PermissionBloc>(
+      create: (_) => PermissionBloc(permissionRepository: permissionRepository),
+      child: BlocListener<PermissionBloc, PermissionState>(
+        listener: (context, state) {
+          if (state.status == PermissionStatus.granted) {
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (_) => CustomSlidingPanel()),
+                  (route) => false,
+            );
+          }
+        },
+        child: BlocBuilder<PermissionBloc, PermissionState>(
+          builder: (context, state) {
+            switch (state.status) {
+              case PermissionStatus.loading:
+              case PermissionStatus.granted:
+                return const Center(child: CircularProgressIndicator());
+
+              case PermissionStatus.restricted:
+              case PermissionStatus.limited:
+              case PermissionStatus.provisional:
+              case PermissionStatus.failure:
+              case PermissionStatus.unknown:
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    const Padding(
+                      padding: EdgeInsets.all(12.0),
+                      child: Text(
+                        "Permission d'accès au GPS requise.\nVeuillez accepter pour continuer.",
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 36.0),
+                      child: PermissionRequestButton(
+                        text: "Commencer",
+                        permissionType: PermissionType.locationWhenInUse,
+                      ),
+                    ),
+                  ],
+                );
+
+              case PermissionStatus.denied:
+              case PermissionStatus.permanentlyDenied:
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    const Padding(
+                      padding: EdgeInsets.all(12.0),
+                      child: Text(
+                        "Permission d'accès au GPS requise.\nVeuillez l'authoriser dans les options pour continuer.",
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    ElevatedButton(
+                      onPressed: () => ph.openAppSettings(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.lightGreen.shade100,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 60, vertical: 15),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: const Text(
+                        "Ouvrir les options",
+                        style: TextStyle(fontSize: 18, color: Colors.black),
+                      ),
+                    ),
+                  ],
+                );
+            }
+          },
+        ),
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Déroulement du jeu'),
         centerTitle: true,
       ),
-      body: ListView.separated(
-        // padding: const EdgeInsets.all(16.0),
-        padding: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0, bottom: (321.0)),
-        itemCount: _gameRules.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 12),
-        itemBuilder: (context, index) {
-          final rule = _gameRules[index];
-          return Card(
-            elevation: 4,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+      body: isLandscape
+          ? Row(
+        children: [
+          Expanded(flex: 3, child: rulesList),
+          const VerticalDivider(width: 1, color: Colors.black12),
+          Expanded(
+            flex: 2,
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Center(child: gpsPermissionWidget),
             ),
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                vertical: 8.0,
-                horizontal: 16.0,
-              ),
-              leading: CircleAvatar(
-                backgroundColor: Theme.of(context).primaryColor,
-                child: Text(
-                  '${index + 1}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              title: Text(
-                rule['title']!,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 4.0),
-                child: Text(
-                  rule['description']!,
-                  style: const TextStyle(fontSize: 16),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-      bottomNavigationBar: BlocProvider<PermissionBloc>(
-        create: (_) =>
-            PermissionBloc(permissionRepository: permissionRepository),
-        child: BlocListener<PermissionBloc, PermissionState>(
-          listener: (context, state) {
-            if (state.status == PermissionStatus.granted) {
-              // Once granted, go straight to the game page
-              Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute(builder: (_) => CustomSlidingPanel()),
-                    (route) => false,
-              );
-            }
-          },
-          child: BlocBuilder<PermissionBloc, PermissionState>(
-            builder: (context, state) {
-              switch (state.status) {
-                case PermissionStatus.loading:
-                case PermissionStatus.granted:
-                  return const Center(child: CircularProgressIndicator());
-                case PermissionStatus.restricted:
-                case PermissionStatus.limited:
-                case PermissionStatus.provisional:
-                case PermissionStatus.failure:
-                case PermissionStatus.unknown:
-                  return Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        const Padding(
-                          padding: EdgeInsets.all(12.0),
-                          child: Text(
-                            "Permission d'accès au GPS requise.\nVeuillez accepter pour continuer.",
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                        PermissionRequestButton(
-                          text: "Commencer",
-                          permissionType: PermissionType.locationWhenInUse,
-                        ),
-                      ],
-                    ),
-                  );
-                case PermissionStatus.denied:
-                case PermissionStatus.permanentlyDenied:
-                  return Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        const Padding(
-                          padding: EdgeInsets.all(12.0),
-                          child: Text(
-                            "Permission d'accès au GPS requise.\nVeuillez l'authoriser dans les options pour continuer.",
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                        ElevatedButton(
-                          onPressed: () => ph.openAppSettings(),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.lightGreen.shade100,
-                            padding: EdgeInsets.symmetric(horizontal: 60, vertical: 15),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                          child: Text(
-                            "Ouvrir les options",
-                            style: TextStyle(fontSize: 18, color: Colors.black),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-              }
-            },
           ),
-        ),
-      ),
+        ],
+      )
+          : rulesList,
+      bottomNavigationBar: isLandscape ? null : gpsPermissionWidget,
     );
   }
 }

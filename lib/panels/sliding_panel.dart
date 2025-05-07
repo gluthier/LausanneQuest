@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/game/repository/game_repository.dart';
+import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
+import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
+import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
 import 'package:lausanne_quest/panels/end_panel.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
@@ -12,11 +15,23 @@ class CustomSlidingPanel extends StatelessWidget  {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => GameBloc(
-        gameRepository: GameRepository(),
-      ),
-      child: CustomSlidingPanelView(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => GameBloc(gameRepository: GameRepository()),
+        ),
+        BlocProvider(
+          create: (_) => GeolocationBloc(
+            geolocationRepository: GeolocationRepository(
+              geolocationAPI: GeolocationGeolocatorAPI(
+                accuracy: GeolocationAccuracy.high,
+                distanceFilter: 50,
+              ),
+            ),
+          )..add(const GeolocationSubscriptionRequested()),
+        ),
+      ],
+      child: const CustomSlidingPanelView(),
     );
   }
 }
@@ -26,6 +41,8 @@ class CustomSlidingPanelView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Lausanne Quest')),
       body: BlocBuilder<GameBloc, GameState>(
@@ -38,7 +55,6 @@ class CustomSlidingPanelView extends StatelessWidget {
 
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 context.read<GameBloc>().add(const ResetGame());
-
                 Navigator.of(context).pushReplacement(
                   MaterialPageRoute(builder: (_) => const EndPanel()),
                 );
@@ -50,68 +66,81 @@ class CustomSlidingPanelView extends StatelessWidget {
 
           final currentPoi = pois[state.currentIndex];
 
+          final chapterPanel = Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 5,
+                      margin: const EdgeInsets.only(bottom: 16),
+                      decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    currentPoi.chapter,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    currentPoi.description,
+                    style: const TextStyle(fontSize: 16, color: Colors.black87),
+                  ),
+                  const SizedBox(height: 20),
+                  Center(
+                    child: ElevatedButton(
+                      onPressed: () => context.read<GameBloc>().add(
+                        POI_IsVisited(currentPoi.index),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: currentPoi.isVisited
+                            ? Colors.grey[400]
+                            : Colors.lightGreen,
+                        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: Text(
+                        currentPoi.isVisited ? 'Visité' : 'Continuer',
+                        style: const TextStyle(fontSize: 16, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+
+          if (isLandscape) {
+            return Row(
+              children: [
+                const Expanded(flex: 3, child: GameMap()),
+                const VerticalDivider(width: 1, color: Colors.black12),
+                Expanded(flex: 2, child: chapterPanel),
+              ],
+            );
+          }
+
           return SlidingUpPanel(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-            boxShadow: [
+            boxShadow: const [
               BoxShadow(
                 color: Colors.black26,
                 blurRadius: 10.0,
               ),
             ],
-            panel: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Center(
-                      child: Container(
-                        width: 40,
-                        height: 5,
-                        margin: const EdgeInsets.only(bottom: 16),
-                        decoration: BoxDecoration(
-                          color: Colors.grey[300],
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      currentPoi.chapter,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      currentPoi.description,
-                      style: const TextStyle(fontSize: 16, color: Colors.black87),
-                    ),
-                    const SizedBox(height: 20),
-                    Center(
-                      child: ElevatedButton(
-                        onPressed: () => context.read<GameBloc>().add(
-                            POI_IsVisited(currentPoi.index)),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: currentPoi.isVisited
-                              ? Colors.grey[400]
-                              : Colors.lightGreen,
-                          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: Text(
-                          currentPoi.isVisited ? 'Visité' : 'Continuer',
-                          style: const TextStyle(fontSize: 16, color: Colors.white),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )
-            ),
+            panel: chapterPanel,
             collapsed: Container(
               decoration: BoxDecoration(
                 color: Colors.blueGrey,

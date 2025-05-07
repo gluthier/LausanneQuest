@@ -3,23 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
 import 'package:lausanne_quest/geolocation/widgets/geolocation.dart';
-import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
-import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
-import 'package:latlong2/latlong.dart';
 
 class GameMap extends StatelessWidget {
-  const GameMap({ super.key });
+  const GameMap({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-        create: (context) => GeolocationBloc(
-            geolocationRepository: GeolocationRepository(
-                geolocationAPI: GeolocationGeolocatorAPI(accuracy: GeolocationAccuracy.high, distanceFilter: 50)
-            ),
-        )..add(const GeolocationSubscriptionRequested()),
-        child: GameMapView(),
-    );
+    return const GameMapView();
   }
 }
 

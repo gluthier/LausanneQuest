@@ -10,15 +10,80 @@ class HomePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+
+    final titleWidget = const Text(
+      'Lausanne Quest',
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontSize: 42,
+        fontWeight: FontWeight.bold,
+        color: Colors.white,
+        letterSpacing: 1.2,
+      ),
+    );
+
+    final buttonsWidget = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          width: 240,
+          child: ElevatedButton(
+            onPressed: () async {
+              final repo = PermissionRepository(
+                permissionAPI: PermissionHandlerAPI(),
+              );
+              final status = await repo.checkPermissionStatus(
+                PermissionType.locationWhenInUse,
+              );
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => RulesPanel(permissionRepository: repo),
+                ),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.lightGreen,
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: const Text(
+              'Démarrer',
+              style: TextStyle(fontSize: 18, color: Colors.black),
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+        SizedBox(
+          width: 240,
+          child: ElevatedButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const CreditsPanel()),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.lightGreen.shade100,
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: const Text(
+              'Crédits',
+              style: TextStyle(fontSize: 18, color: Colors.black),
+            ),
+          ),
+        ),
+      ],
+    );
+
     return Scaffold(
-      // appBar: AppBar(
-      //   title: const Text('Déroulement du jeu'),
-      //   centerTitle: true,
-      // ),
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Fullscreen background image
           Container(
             decoration: const BoxDecoration(
               image: DecorationImage(
@@ -27,83 +92,29 @@ class HomePanel extends StatelessWidget {
               ),
             ),
           ),
-          // Dark overlay for better contrast
           Container(
             color: Colors.black.withOpacity(0.2),
           ),
-          // Foreground content
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                'Lausanne Quest',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 42,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                  letterSpacing: 1.2,
-                ),
-              ),
-              const SizedBox(height: 540), // Increased spacing
-              Column(
+          Center(
+            child: isLandscape
+                ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  SizedBox(
-                    width: 240,
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        final repo = PermissionRepository(
-                          permissionAPI: PermissionHandlerAPI(),
-                        );
-
-                        final status = await repo.checkPermissionStatus(
-                          PermissionType.locationWhenInUse,
-                        );
-
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => RulesPanel(permissionRepository: repo),
-                          ),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.lightGreen,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: const Text(
-                        'Démarrer',
-                        style: TextStyle(fontSize: 18, color: Colors.black),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: 240,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => const CreditsPanel()),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.lightGreen.shade100,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: const Text(
-                        'Crédits',
-                        style: TextStyle(fontSize: 18, color: Colors.black),
-                      ),
-                    ),
-                  ),
+                  Expanded(child: Center(child: titleWidget)),
+                  Expanded(child: Center(child: buttonsWidget)),
                 ],
               ),
-            ],
+            )
+                : Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                titleWidget,
+                const SizedBox(height: 540),
+                buttonsWidget,
+              ],
+            ),
           ),
         ],
       ),
