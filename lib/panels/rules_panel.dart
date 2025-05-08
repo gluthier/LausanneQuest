@@ -15,6 +15,10 @@ class RulesPanel extends StatelessWidget {
       'description': 'Élucidez le meurtre du Guet de Lausanne.',
     },
     {
+      'title': 'Départ',
+      'description': 'Dirigez vous au quartier du Flon pour démarrer le jeu.',
+    },
+    {
       'title': 'Points d\'intérêt',
       'description': 'Visitez les différents lieux de la ville pour y récupérer des indices.',
     },
@@ -34,50 +38,59 @@ class RulesPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
 
-    final rulesList = ListView.separated(
-      padding: EdgeInsets.only(
-          top: 16.0, left: 16.0, right: 16.0, bottom: isLandscape ? 16.0 : 321.0),
-      itemCount: _gameRules.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
-      itemBuilder: (context, index) {
-        final rule = _gameRules[index];
-        return Card(
-          elevation: 4,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              vertical: 8.0,
-              horizontal: 16.0,
-            ),
-            leading: CircleAvatar(
-              backgroundColor: Theme.of(context).primaryColor,
-              child: Text(
-                '${index + 1}',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
+    final rulesList = Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxHeight: 800, // Set this to the desired scrollable height
+        ),
+        child: Scrollbar(
+          child: ListView.separated(
+            shrinkWrap: true,
+            itemCount: _gameRules.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            itemBuilder: (context, index) {
+              final rule = _gameRules[index];
+              return Card(
+                elevation: 4,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
                 ),
-              ),
-            ),
-            title: Text(
-              rule['title']!,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: 4.0),
-              child: Text(
-                rule['description']!,
-                style: const TextStyle(fontSize: 16),
-              ),
-            ),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 4.0,
+                    horizontal: 16.0,
+                  ),
+                  leading: CircleAvatar(
+                    backgroundColor: Theme.of(context).primaryColor,
+                    child: Text(
+                      '${index + 1}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  title: Text(
+                    rule['title']!,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 4.0),
+                    child: Text(
+                      rule['description']!,
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
-        );
-      },
+        ),
+      ),
     );
 
     final gpsPermissionWidget = BlocProvider<PermissionBloc>(
