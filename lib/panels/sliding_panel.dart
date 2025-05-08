@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/game/repository/game_repository.dart';
 import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
@@ -25,7 +26,7 @@ class CustomSlidingPanel extends StatelessWidget  {
             geolocationRepository: GeolocationRepository(
               geolocationAPI: GeolocationGeolocatorAPI(
                 accuracy: GeolocationAccuracy.high,
-                distanceFilter: 50,
+                distanceFilter: 1,
               ),
             ),
           )..add(const GeolocationSubscriptionRequested()),
@@ -38,6 +39,8 @@ class CustomSlidingPanel extends StatelessWidget  {
 
 class CustomSlidingPanelView extends StatelessWidget {
   const CustomSlidingPanelView({ super.key });
+
+  final double RADIUS = 50.0;
 
   @override
   Widget build(BuildContext context) {
@@ -69,55 +72,75 @@ class CustomSlidingPanelView extends StatelessWidget {
           final chapterPanel = Padding(
             padding: const EdgeInsets.all(16.0),
             child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 5,
-                      margin: const EdgeInsets.only(bottom: 16),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[300],
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                  ),
-                  Text(
-                    currentPoi.chapter,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    currentPoi.description,
-                    style: const TextStyle(fontSize: 16, color: Colors.black87),
-                  ),
-                  const SizedBox(height: 20),
-                  Center(
-                    child: ElevatedButton(
-                      onPressed: () => context.read<GameBloc>().add(
-                        POI_IsVisited(currentPoi.index),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: currentPoi.isVisited
-                            ? Colors.grey[400]
-                            : Colors.lightGreen,
-                        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+              child: BlocBuilder<GeolocationBloc, GeolocationState>(
+                builder: (context, geoState) {
+                  bool isWithinRadius = false;
+
+                  if (geoState.status == GeolocationStatus.success) {
+                    final playerLat = geoState.latitude;
+                    final playerLng = geoState.longitude;
+                    final poiLat = currentPoi.location.latitude;
+                    final poiLng = currentPoi.location.longitude;
+
+                    final distance = Geolocator.distanceBetween(playerLat, playerLng, poiLat, poiLng);
+                    isWithinRadius = distance < RADIUS;
+                  }
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Center(
+                        child: Container(
+                          width: 40,
+                          height: 5,
+                          margin: const EdgeInsets.only(bottom: 16),
+                          decoration: BoxDecoration(
+                            color: Colors.grey[300],
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
                       ),
-                      child: Text(
-                        currentPoi.isVisited ? 'Visité' : 'Continuer',
-                        style: const TextStyle(fontSize: 16, color: Colors.white),
+                      Text(
+                        currentPoi.chapter,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                  ),
-                ],
+                      const SizedBox(height: 8),
+                      Text(
+                        isWithinRadius
+                            ? currentPoi.description
+                            : "Atteignez le point d'intérêt \"${currentPoi.locationName}\" pour découvrir les indices",
+                        style: const TextStyle(fontSize: 16, color: Colors.black87),
+                      ),
+                      const SizedBox(height: 20),
+                      Center(
+                        child: ElevatedButton(
+                          onPressed: isWithinRadius
+                              ? () => context.read<GameBloc>().add(
+                            POI_IsVisited(currentPoi.index),
+                          )
+                              : null,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: !isWithinRadius || currentPoi.isVisited
+                                ? Colors.grey[400]
+                                : Colors.lightGreen,
+                            padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: Text(
+                            currentPoi.isVisited ? 'Visité' : 'Continuer',
+                            style: const TextStyle(fontSize: 16, color: Colors.white),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           );
