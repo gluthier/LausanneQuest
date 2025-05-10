@@ -13,15 +13,32 @@ class HomePanel extends StatelessWidget {
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
 
-    final titleWidget = const Text(
+    final titleWidget = Text(
       'Lausanne\nQuest',
       textAlign: TextAlign.center,
-      style: TextStyle(
-        fontSize: 64,
-        fontWeight: FontWeight.bold,
-        color: Colors.white,
+      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+        color: Color(0xFFF7F9FC),
+        fontFamily: 'Insomnia',
         letterSpacing: 1.2,
-      ),
+        shadows: const [
+          Shadow(blurRadius: 8.0, color: Colors.black87, offset: Offset(0, 0)),
+        ],
+      )
+    );
+
+    final description = Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Text(
+          'Enquêtez à travers la ville\npour résoudre le meutre du\nGuet de Lausanne.',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            color: Colors.white,
+            height: 1.5,
+            shadows: const [
+              Shadow(blurRadius: 12.0, color: Colors.black87, offset: Offset(0, 0)),
+            ],
+          )
+        )
     );
 
     final buttonsWidget = Column(
@@ -44,15 +61,17 @@ class HomePanel extends StatelessWidget {
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.lightGreen,
+              backgroundColor: Theme.of(context).colorScheme.primary,
               padding: const EdgeInsets.symmetric(vertical: 15),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text(
+            child: Text(
               'Démarrer',
-              style: TextStyle(fontSize: 18, color: Colors.black),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: Theme.of(context).colorScheme.onPrimary,
+              )
             ),
           ),
         ),
@@ -66,15 +85,17 @@ class HomePanel extends StatelessWidget {
               ).push(MaterialPageRoute(builder: (_) => const CreditsPanel()));
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.lightGreen.shade100,
+              backgroundColor: Theme.of(context).colorScheme.secondary,
               padding: const EdgeInsets.symmetric(vertical: 15),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text(
+            child: Text(
               'Crédits',
-              style: TextStyle(fontSize: 18, color: Colors.black),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: Theme.of(context).colorScheme.onSecondary,
+              ),
             ),
           ),
         ),
@@ -103,6 +124,7 @@ class HomePanel extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(child: Center(child: titleWidget)),
+                          Expanded(child: Center(child: description)),
                           Expanded(child: Center(child: buttonsWidget)),
                         ],
                       ),
@@ -111,7 +133,8 @@ class HomePanel extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         titleWidget,
-                        const SizedBox(height: 380),
+                        // const SizedBox(height: 380),
+                        description,
                         buttonsWidget,
                       ],
                     ),

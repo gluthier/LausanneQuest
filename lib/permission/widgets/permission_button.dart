@@ -21,15 +21,18 @@ class PermissionRequestButton extends StatelessWidget {
         _requestPermission(context);
       },
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.lightGreen,
-        padding: EdgeInsets.symmetric(horizontal: 60, vertical: 15),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+        padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 15),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
       ),
       child: Text(
         text,
-        style: TextStyle(fontSize: 18, color: Colors.black),
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          color: Theme.of(context).colorScheme.onPrimary,
+        ),
       ),
     );
   }

@@ -52,8 +52,9 @@ class _EndPanelState extends State<EndPanel> {
       });
     } else {
       context.read<GameBloc>().add(const ResetGame());
-      Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const HomePanel()));
+      Navigator.of(
+        context,
+      ).pushReplacement(MaterialPageRoute(builder: (_) => const HomePanel()));
     }
   }
 
@@ -80,11 +81,16 @@ class _EndPanelState extends State<EndPanel> {
           if (showResult) {
             backgroundColor =
                 isSelected
-                    ? (isCorrect ? Colors.green : Colors.red)
+                    ? (isCorrect
+                        ? Theme.of(context).colorScheme.secondary
+                        : Theme.of(context).colorScheme.error)
                     : Colors.blueGrey[100]!;
           } else {
             backgroundColor =
-                isSelected ? Colors.blue.shade100 : Colors.blueGrey[100]!;
+                isSelected
+                    ? Theme.of(context).colorScheme.primaryContainer
+                    : Theme.of(context).colorScheme.surfaceContainerHighest;
+            ;
           }
 
           return GestureDetector(
@@ -93,12 +99,12 @@ class _EndPanelState extends State<EndPanel> {
               decoration: BoxDecoration(
                 color: backgroundColor,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.black26, width: 1),
+                border: Border.all(color: Theme.of(context).dividerColor, width: 1),
               ),
               child: Center(
                 child: Text(
                   suspects[index],
-                  style: const TextStyle(fontSize: 20),
+                  style: Theme.of(context).textTheme.bodyLarge,
                 ),
               ),
             ),
@@ -119,8 +125,8 @@ class _EndPanelState extends State<EndPanel> {
               fontSize: 16,
               color:
                   resultMessage!.contains('Correct')
-                      ? Colors.green
-                      : Colors.red,
+                      ? Theme.of(context).colorScheme.secondary
+                      : Theme.of(context).colorScheme.error,
             ),
           ),
           const SizedBox(height: 24),
@@ -129,7 +135,9 @@ class _EndPanelState extends State<EndPanel> {
           onPressed: _handleButtonPress,
           style: ElevatedButton.styleFrom(
             backgroundColor:
-                hasValidated ? Colors.lightGreen : Colors.blueAccent,
+                hasValidated
+                    ? Theme.of(context).colorScheme.secondary
+                    : Theme.of(context).colorScheme.primary,
             padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 15),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
@@ -137,7 +145,9 @@ class _EndPanelState extends State<EndPanel> {
           ),
           child: Text(
             hasValidated ? 'Terminer' : 'Valider le choix',
-            style: const TextStyle(fontSize: 18, color: Colors.black),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: Theme.of(context).colorScheme.onPrimary,
+              )
           ),
         ),
       ],
@@ -180,17 +190,17 @@ class _EndPanelState extends State<EndPanel> {
                         const SizedBox(height: 16),
                         Padding(
                           padding: EdgeInsets.only(
-                            top: MediaQuery.of(context).padding.top +
+                            top:
+                                MediaQuery.of(context).padding.top +
                                 kToolbarHeight +
                                 8,
                             bottom: 20,
                           ),
-                          child: const Text(
+                          child: Text(
                             'Qui est le ou la coupable?',
-                            style: TextStyle(
-                              fontSize: 24,
+                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                               fontWeight: FontWeight.bold,
-                              color: Colors.black87,
+                              color: Theme.of(context).colorScheme.onBackground,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -214,10 +224,9 @@ class _EndPanelState extends State<EndPanel> {
                         ElevatedButton(
                           onPressed: _handleButtonPress,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor:
-                                hasValidated
-                                    ? Colors.lightGreen
-                                    : Colors.blueAccent,
+                            backgroundColor: hasValidated
+                                ? Theme.of(context).colorScheme.secondary
+                                : Theme.of(context).colorScheme.primary,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 60,
                               vertical: 15,
@@ -228,9 +237,8 @@ class _EndPanelState extends State<EndPanel> {
                           ),
                           child: Text(
                             hasValidated ? 'Terminer' : 'Valider le choix',
-                            style: const TextStyle(
-                              fontSize: 18,
-                              color: Colors.black,
+                            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.onPrimary,
                             ),
                           ),
                         ),

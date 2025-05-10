@@ -20,16 +20,51 @@ Future main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  MyApp({super.key});
+
+  final ThemeData colorTheme = ThemeData(
+    useMaterial3: true,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: const Color(0xFF1062C2),
+      brightness: Brightness.light,
+    ),
+    scaffoldBackgroundColor: const Color(0xFFF7F9FC),
+    textTheme: const TextTheme(
+      titleLarge: TextStyle(fontSize: 64, fontWeight: FontWeight.bold, color: Colors.black87),
+      headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black87),
+      headlineMedium: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black87),
+      bodyLarge: TextStyle(fontSize: 18, color: Colors.black87),
+      bodySmall: TextStyle(fontSize: 16, color: Colors.black87),
+      labelLarge: TextStyle(fontSize: 18, color: Colors.black54),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Colors.transparent,
+      foregroundColor: Colors.black87,
+      elevation: 0,
+      centerTitle: true,
+      titleTextStyle: TextStyle(fontSize: 22, color: Colors.black87)
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
+    ),
+    cardTheme: CardTheme(
+      color: Colors.white,
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Lausanne Quest',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: colorTheme,
       home: HomePanel(),
+      debugShowCheckedModeBanner: false,
     );
   }
 }

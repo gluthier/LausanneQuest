@@ -43,25 +43,32 @@ class CustomSlidingPanelView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-          title: const Text('Lausanne Quest'),
-          actions: [
-            Builder(
-              builder: (context) => IconButton(
-                icon: const Icon(Icons.menu),
-                onPressed: () => Scaffold.of(context).openEndDrawer(),
-              ),
-            ),
-          ],
+        title: const Text('Lausanne Quest'),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
+        actions: [
+          Builder(
+            builder:
+                (context) => IconButton(
+                  icon: const Icon(Icons.menu),
+                  onPressed: () => Scaffold.of(context).openEndDrawer(),
+                ),
+          ),
+        ],
       ),
       endDrawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(color: Colors.blue),
+            DrawerHeader(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primary,
+              ),
               child: Text(
                 'Menu',
-                style: TextStyle(color: Colors.white, fontSize: 24),
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onPrimary,
+                ),
               ),
             ),
             ListTile(
@@ -72,7 +79,7 @@ class CustomSlidingPanelView extends StatelessWidget {
                 context.read<GameBloc>().add(const ResetGame());
                 Navigator.of(context).pushAndRemoveUntil(
                   MaterialPageRoute(builder: (_) => HomePanel()),
-                      (route) => false,
+                  (route) => false,
                 );
               },
             ),
@@ -94,11 +101,9 @@ class CustomSlidingPanelView extends StatelessWidget {
 
                 if (currentIndex >= bloc.state.POIs.length - 1) {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const EndPanel(),
-                      ),
-                    );
+                    Navigator.of(
+                      context,
+                    ).push(MaterialPageRoute(builder: (_) => const EndPanel()));
                   });
                 } else {
                   bloc.add(POI_IsVisited(currentIndex));
@@ -180,7 +185,8 @@ class CustomSlidingPanelView extends StatelessWidget {
                                     }
 
                                     final state = bloc.state;
-                                    if (state.currentIndex + 1 >= state.POIs.length) {
+                                    if (state.currentIndex + 1 >=
+                                        state.POIs.length) {
                                       WidgetsBinding.instance
                                           .addPostFrameCallback((_) {
                                             Navigator.of(context).push(
@@ -196,8 +202,8 @@ class CustomSlidingPanelView extends StatelessWidget {
                           style: ElevatedButton.styleFrom(
                             backgroundColor:
                                 !isWithinRadius
-                                    ? Colors.grey[400]
-                                    : Colors.lightGreen,
+                                    ? Theme.of(context).disabledColor
+                                    : Theme.of(context).colorScheme.primary,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 40,
                               vertical: 14,
@@ -208,9 +214,11 @@ class CustomSlidingPanelView extends StatelessWidget {
                           ),
                           child: Text(
                             'Continuer',
-                            style: const TextStyle(
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.onPrimary,
                               fontSize: 16,
-                              color: Colors.white,
                             ),
                           ),
                         ),
@@ -240,7 +248,8 @@ class CustomSlidingPanelView extends StatelessWidget {
             panel: chapterPanel,
             collapsed: Container(
               decoration: BoxDecoration(
-                color: Colors.blueGrey,
+                // color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                color: Theme.of(context).colorScheme.primary,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(24),
                 ),
@@ -250,10 +259,8 @@ class CustomSlidingPanelView extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Text(
                     currentPoi.chapter,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.onPrimary,
                     ),
                   ),
                 ),

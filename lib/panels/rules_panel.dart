@@ -5,7 +5,6 @@ import 'package:lausanne_quest/permission/bloc/permission_bloc.dart';
 import 'package:lausanne_quest/permission/repository/permission_repository.dart';
 import 'package:lausanne_quest/permission/widgets/permission_button.dart';
 import 'package:lausanne_quest/panels/sliding_panel.dart';
-import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 
 class RulesPanel extends StatelessWidget {
   const RulesPanel({super.key, required this.permissionRepository});
@@ -55,6 +54,7 @@ class RulesPanel extends StatelessWidget {
               final rule = _gameRules[index];
               return Card(
                 elevation: 4,
+                color: Theme.of(context).colorScheme.surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -64,7 +64,7 @@ class RulesPanel extends StatelessWidget {
                     horizontal: 16.0,
                   ),
                   leading: CircleAvatar(
-                    backgroundColor: Theme.of(context).primaryColor,
+                    backgroundColor: Theme.of(context).colorScheme.primary,
                     child: Text(
                       '${index + 1}',
                       style: const TextStyle(
@@ -75,16 +75,13 @@ class RulesPanel extends StatelessWidget {
                   ),
                   title: Text(
                     rule['title']!,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   subtitle: Padding(
                     padding: const EdgeInsets.only(top: 4.0),
                     child: Text(
                       rule['description']!,
-                      style: const TextStyle(fontSize: 16),
+                      style: Theme.of(context).textTheme.bodyLarge,
                     ),
                   ),
                 ),
@@ -128,7 +125,8 @@ class RulesPanel extends StatelessWidget {
                           MaterialPageRoute(builder: (_) => const CustomSlidingPanel()),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.lightGreen,
+                          backgroundColor: Theme.of(context).colorScheme.primary,
+                          foregroundColor: Theme.of(context).colorScheme.onPrimary,
                           padding: EdgeInsets.symmetric(horizontal: 60, vertical: 15),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -136,7 +134,9 @@ class RulesPanel extends StatelessWidget {
                         ),
                         child: Text(
                           "Commencer",
-                          style: TextStyle(fontSize: 18, color: Colors.black),
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                          ),
                         ),
                       ),
                     ),
@@ -171,26 +171,30 @@ class RulesPanel extends StatelessWidget {
                 return Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.all(12.0),
                       child: Text(
                         "Permission d'accès au GPS requise.\nVeuillez l'autoriser dans les options pour continuer.",
                         textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall
                       ),
                     ),
                     ElevatedButton(
                       onPressed: () => ph.openAppSettings(),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.lightGreen.shade100,
+                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
                         padding: const EdgeInsets.symmetric(
                             horizontal: 60, vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Text(
+                      child: Text(
                         "Ouvrir les options",
-                        style: TextStyle(fontSize: 18, color: Colors.black),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSecondaryContainer,
+                          fontSize: 18,
+                        ),
                       ),
                     ),
                   ],
@@ -205,7 +209,8 @@ class RulesPanel extends StatelessWidget {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Déroulement du jeu'),
-        backgroundColor: Colors.transparent,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
+        foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
       ),
       body: Stack(
         fit: StackFit.expand,

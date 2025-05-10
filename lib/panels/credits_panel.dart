@@ -8,43 +8,43 @@ class CreditsPanel extends StatelessWidget {
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
 
-    final title = const Text(
-      'Lausanne Quest',
+    final title = Text(
+      'Lausanne\nQuest',
       textAlign: TextAlign.center,
-      style: TextStyle(
-        color: Colors.black,
-        fontSize: 42,
-        fontWeight: FontWeight.bold,
+      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+        color: Colors.black87,
+        fontFamily: 'Insomnia',
         letterSpacing: 1.2,
-      ),
+      )
     );
 
-    final description = const Text(
-      'Application développée dans le cadre du cours Advance Mobile Application (MA_AdMoApp) au semestre de printemps 2025, dans le cadre du Master of Science in Engineering (MSE) de la HES-SO.',
-      textAlign: TextAlign.left,
-      style: TextStyle(color: Colors.black, fontSize: 16, height: 1.5),
+    final description = Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Text(
+          'Application développée dans le cadre du cours Advance Mobile Application (MA_AdMoApp) au semestre de printemps 2025, dans le cadre du Master of Science in Engineering (MSE) de la HES-SO.',
+          textAlign: TextAlign.left,
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5),
+        )
     );
 
     final contributors = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: const [
+      children: [
         Text(
           'Contributeurs',
-          style: TextStyle(
-            color: Colors.black,
-            fontSize: 20,
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
             fontWeight: FontWeight.bold,
-          ),
+          )
         ),
         SizedBox(height: 20),
         Text(
           'Simon Walther @SimWalther',
-          style: TextStyle(color: Colors.black, fontSize: 18),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 18),
         ),
         SizedBox(height: 10),
         Text(
           'Gabriel Luthier @gluthier',
-          style: TextStyle(color: Colors.black, fontSize: 18),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 18),
         ),
       ],
     );
@@ -53,7 +53,8 @@ class CreditsPanel extends StatelessWidget {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Crédits'),
-        backgroundColor: Colors.transparent,
+        foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
       ),
       body: Stack(
         fit: StackFit.expand,
@@ -69,27 +70,19 @@ class CreditsPanel extends StatelessWidget {
           ),
           // Semi-transparent overlay for readability (optional)
           Container(color: Colors.white.withOpacity(0.8)),
-          Padding(
-            padding: const EdgeInsets.all(24.0),
+          Center(
             child:
                 isLandscape
-                    ? Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              title,
-                              const SizedBox(height: 40),
-                              description,
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 60),
-                        Expanded(flex: 1, child: contributors),
-                      ],
+                    ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 32),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          title,
+                          const SizedBox(height: 40),
+                          description,
+                        ],
+                      ),
                     )
                     : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -102,6 +95,39 @@ class CreditsPanel extends StatelessWidget {
                       ],
                     ),
           ),
+          // Padding(
+          //   padding: const EdgeInsets.all(24.0),
+          //   child:
+          //       isLandscape
+          //           ? Row(
+          //             crossAxisAlignment: CrossAxisAlignment.start,
+          //             children: [
+          //               Expanded(
+          //                 flex: 2,
+          //                 child: Column(
+          //                   crossAxisAlignment: CrossAxisAlignment.start,
+          //                   children: [
+          //                     title,
+          //                     const SizedBox(height: 40),
+          //                     description,
+          //                   ],
+          //                 ),
+          //               ),
+          //               const SizedBox(width: 60),
+          //               Expanded(flex: 1, child: contributors),
+          //             ],
+          //           )
+          //           : Column(
+          //             mainAxisAlignment: MainAxisAlignment.center,
+          //             children: [
+          //               title,
+          //               const SizedBox(height: 40),
+          //               description,
+          //               const SizedBox(height: 100),
+          //               contributors,
+          //             ],
+          //           ),
+          // ),
         ],
       ),
     );
