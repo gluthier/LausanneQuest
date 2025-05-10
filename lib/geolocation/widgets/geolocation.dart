@@ -20,14 +20,6 @@ class GeolocationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mapboxKey = dotenv.env['MAPBOX_KEY'];
-    final mapboxUsername = dotenv.env['MAPBOX_USERNAME'];
-    final mapboxStyleId = dotenv.env['MAPBOX_STYLE_ID'];
-
-    if (mapboxKey == null || mapboxUsername == null || mapboxStyleId == null) {
-      throw Exception('Mapbox environment variables are not properly set');
-    }
-
     // Add POI points markers
     List<Marker> markers = pois.map((poi) {
       return Marker(

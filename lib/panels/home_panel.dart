@@ -13,10 +13,10 @@ class HomePanel extends StatelessWidget {
     final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
 
     final titleWidget = const Text(
-      'Lausanne Quest',
+      'Lausanne\nQuest',
       textAlign: TextAlign.center,
       style: TextStyle(
-        fontSize: 42,
+        fontSize: 64,
         fontWeight: FontWeight.bold,
         color: Colors.white,
         letterSpacing: 1.2,
@@ -111,7 +111,7 @@ class HomePanel extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 titleWidget,
-                const SizedBox(height: 540),
+                const SizedBox(height: 380),
                 buttonsWidget,
               ],
             ),

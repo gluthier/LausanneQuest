@@ -11,7 +11,6 @@ Future main() async {
 
   final gameRepository = GameRepository();
 
-  // runApp(MyApp());
   runApp(
     BlocProvider(
       create: (_) => GameBloc(gameRepository: gameRepository),

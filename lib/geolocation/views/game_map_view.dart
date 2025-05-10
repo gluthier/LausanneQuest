@@ -29,7 +29,6 @@ class GameMapView extends StatelessWidget {
                child: Text("Error getting geolocation!"),
              );
            } else {
-             // print("Position: lat:${state.latitude}, long:${state.longitude}");
              return BlocBuilder<GameBloc, GameState>(
                builder: (context, gameState) {
                  return GeolocationWidget(
