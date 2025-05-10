@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:permission_handler/permission_handler.dart' as ph;
 import 'package:lausanne_quest/permission/bloc/permission_bloc.dart';
 import 'package:lausanne_quest/permission/repository/permission_repository.dart';
@@ -8,6 +9,7 @@ import 'package:lausanne_quest/panels/sliding_panel.dart';
 
 class RulesPanel extends StatelessWidget {
   const RulesPanel({super.key, required this.permissionRepository});
+
   final PermissionRepository permissionRepository;
 
   static const List<Map<String, String>> _gameRules = [
@@ -22,17 +24,17 @@ class RulesPanel extends StatelessWidget {
     {
       'title': 'Points d\'intérêt',
       'description':
-      'Visitez les différents lieux de la ville pour y récupérer des indices.',
+          'Visitez les différents lieux de la ville pour y récupérer des indices.',
     },
     {
       'title': 'Aveux, indices et preuves',
       'description':
-      'L\'histoire se dévoilera au fur et à mesure des indices trouvés.',
+          'L\'histoire se dévoilera au fur et à mesure des indices trouvés.',
     },
     {
       'title': 'Dénouement',
       'description':
-      'Désignez le ou la coupable une fois tous les indices récupérés.',
+          'Désignez le ou la coupable une fois tous les indices récupérés.',
     },
   ];
 
@@ -75,7 +77,9 @@ class RulesPanel extends StatelessWidget {
                   ),
                   title: Text(
                     rule['title']!,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   subtitle: Padding(
                     padding: const EdgeInsets.only(top: 4.0),
@@ -121,22 +125,34 @@ class RulesPanel extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.only(bottom: 36.0),
                       child: ElevatedButton(
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => const CustomSlidingPanel()),
-                        ),
+                        onPressed:
+                            () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const CustomSlidingPanel(),
+                              ),
+                            ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Theme.of(context).colorScheme.primary,
-                          foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                          padding: EdgeInsets.symmetric(horizontal: 60, vertical: 15),
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
+                          foregroundColor:
+                              Theme.of(context).colorScheme.onPrimary,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 60,
+                            vertical: 15,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        child: Text(
-                          "Commencer",
-                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            color: Theme.of(context).colorScheme.onPrimary,
-                          ),
+                        child: BlocBuilder<GameBloc, GameState>(
+                          builder: (context, gameState) {
+                            return Text(
+                              gameState.currentIndex > 0 ? "Continuer" : "Commencer",
+                              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                color: Theme.of(context).colorScheme.onPrimary,
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ),
@@ -149,7 +165,7 @@ class RulesPanel extends StatelessWidget {
               case PermissionStatus.unknown:
                 return Column(
                   mainAxisSize: MainAxisSize.min,
-                  children: const [
+                  children: [
                     Padding(
                       padding: EdgeInsets.all(12.0),
                       child: Text(
@@ -159,9 +175,13 @@ class RulesPanel extends StatelessWidget {
                     ),
                     Padding(
                       padding: EdgeInsets.only(bottom: 36.0),
-                      child: PermissionRequestButton(
-                        text: "Commencer",
-                        permissionType: PermissionType.locationWhenInUse,
+                      child: BlocBuilder<GameBloc, GameState>(
+                        builder: (context, gameState) {
+                          return PermissionRequestButton(
+                            text: gameState.currentIndex > 0 ? "Continuer" : "Commencer",
+                            permissionType: PermissionType.locationWhenInUse,
+                          );
+                        },
                       ),
                     ),
                   ],
@@ -176,15 +196,18 @@ class RulesPanel extends StatelessWidget {
                       child: Text(
                         "Permission d'accès au GPS requise.\nVeuillez l'autoriser dans les options pour continuer.",
                         textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
                     ElevatedButton(
                       onPressed: () => ph.openAppSettings(),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+                        backgroundColor:
+                            Theme.of(context).colorScheme.secondaryContainer,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 60, vertical: 15),
+                          horizontal: 60,
+                          vertical: 15,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -192,7 +215,10 @@ class RulesPanel extends StatelessWidget {
                       child: Text(
                         "Ouvrir les options",
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSecondaryContainer,
+                          color:
+                              Theme.of(
+                                context,
+                              ).colorScheme.onSecondaryContainer,
                           fontSize: 18,
                         ),
                       ),
@@ -226,21 +252,21 @@ class RulesPanel extends StatelessWidget {
           Container(color: Colors.white.withOpacity(0.8)),
           isLandscape
               ? Row(
-            children: [
-              Expanded(flex: 3, child: rulesList),
-              const VerticalDivider(width: 1, color: Colors.black12),
-              Expanded(
-                flex: 2,
-                child: Padding(
-                  padding: const EdgeInsets.all(24.0),
-                  child: Center(child: gpsPermissionWidget),
-                ),
-              ),
-            ],
-          )
+                children: [
+                  Expanded(flex: 3, child: rulesList),
+                  const VerticalDivider(width: 1, color: Colors.black12),
+                  Expanded(
+                    flex: 2,
+                    child: Padding(
+                      padding: const EdgeInsets.all(24.0),
+                      child: Center(child: gpsPermissionWidget),
+                    ),
+                  ),
+                ],
+              )
               : Column(
-            children: [Expanded(child: rulesList), gpsPermissionWidget],
-          ),
+                children: [Expanded(child: rulesList), gpsPermissionWidget],
+              ),
         ],
       ),
     );

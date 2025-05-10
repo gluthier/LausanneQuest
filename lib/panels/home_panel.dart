@@ -17,7 +17,7 @@ class HomePanel extends StatelessWidget {
       'Lausanne\nQuest',
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-        color: Color(0xFFF7F9FC),
+        color: Theme.of(context).colorScheme.onSecondary,
         fontFamily: 'Insomnia',
         letterSpacing: 1.2,
         shadows: const [
@@ -31,12 +31,8 @@ class HomePanel extends StatelessWidget {
         child: Text(
           'Enquêtez à travers la ville\npour résoudre le meutre du\nGuet de Lausanne.',
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            color: Colors.white,
-            height: 1.5,
-            shadows: const [
-              Shadow(blurRadius: 12.0, color: Colors.black87, offset: Offset(0, 0)),
-            ],
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSecondary,
           )
         )
     );
@@ -114,7 +110,7 @@ class HomePanel extends StatelessWidget {
               ),
             ),
           ),
-          Container(color: Colors.black.withOpacity(0.2)),
+          Container(color: Colors.black.withOpacity(0.4)),
           Center(
             child:
                 isLandscape
@@ -133,8 +129,9 @@ class HomePanel extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         titleWidget,
-                        // const SizedBox(height: 380),
+                        const SizedBox(height: 40),
                         description,
+                        const SizedBox(height: 100),
                         buttonsWidget,
                       ],
                     ),

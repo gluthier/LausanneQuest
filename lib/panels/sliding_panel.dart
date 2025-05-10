@@ -65,7 +65,7 @@ class CustomSlidingPanelView extends StatelessWidget {
                 color: Theme.of(context).colorScheme.primary,
               ),
               child: Text(
-                'Menu',
+                'Actions',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary,
                 ),
@@ -73,7 +73,7 @@ class CustomSlidingPanelView extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.home),
-              title: const Text('Accueil'),
+              title: const Text('Aller à l\'accueil'),
               onTap: () {
                 Navigator.pop(context);
                 context.read<GameBloc>().add(const ResetGame());
@@ -84,7 +84,7 @@ class CustomSlidingPanelView extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.refresh),
+              leading: const Icon(Icons.autorenew),
               title: const Text('Recommencer'),
               onTap: () {
                 Navigator.pop(context);
@@ -213,7 +213,7 @@ class CustomSlidingPanelView extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            'Continuer',
+                            'Valider',
                             style: Theme.of(
                               context,
                             ).textTheme.labelLarge?.copyWith(
