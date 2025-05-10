@@ -20,15 +20,18 @@ class RulesPanel extends StatelessWidget {
     },
     {
       'title': 'Points d\'intérêt',
-      'description': 'Visitez les différents lieux de la ville pour y récupérer des indices.',
+      'description':
+          'Visitez les différents lieux de la ville pour y récupérer des indices.',
     },
     {
       'title': 'Aveux, indices et preuves',
-      'description': 'L\'histoire se dévoilera au fur et à mesure des indices trouvés.',
+      'description':
+          'L\'histoire se dévoilera au fur et à mesure des indices trouvés.',
     },
     {
       'title': 'Dénouement',
-      'description': 'Désignez le ou la coupable une fois tous les indices récupérés.',
+      'description':
+          'Désignez le ou la coupable une fois tous les indices récupérés.',
     },
   ];
 
@@ -36,7 +39,8 @@ class RulesPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
 
     final rulesList = Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
@@ -98,9 +102,9 @@ class RulesPanel extends StatelessWidget {
       child: BlocListener<PermissionBloc, PermissionState>(
         listener: (context, state) {
           if (state.status == PermissionStatus.granted) {
-            Navigator.of(context).pushAndRemoveUntil(
+            Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => CustomSlidingPanel()),
-                  (route) => false,
+              // (route) => false,
             );
           }
         },
@@ -108,9 +112,8 @@ class RulesPanel extends StatelessWidget {
           builder: (context, state) {
             switch (state.status) {
               case PermissionStatus.loading:
-              case PermissionStatus.granted:
                 return const Center(child: CircularProgressIndicator());
-
+              case PermissionStatus.granted:
               case PermissionStatus.restricted:
               case PermissionStatus.limited:
               case PermissionStatus.provisional:
@@ -153,7 +156,9 @@ class RulesPanel extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.lightGreen.shade100,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 60, vertical: 15),
+                          horizontal: 60,
+                          vertical: 15,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -172,26 +177,46 @@ class RulesPanel extends StatelessWidget {
     );
 
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Déroulement du jeu'),
+        backgroundColor: Colors.transparent,
         centerTitle: true,
       ),
-      body: isLandscape
-          ? Row(
+      body: Stack(
+        fit: StackFit.expand,
         children: [
-          Expanded(flex: 3, child: rulesList),
-          const VerticalDivider(width: 1, color: Colors.black12),
-          Expanded(
-            flex: 2,
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Center(child: gpsPermissionWidget),
+          // Background image
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/lausanne_bw.png'),
+                fit: BoxFit.cover,
+              ),
             ),
           ),
+          // Semi-transparent overlay for readability (optional)
+          Container(color: Colors.white.withOpacity(0.8)),
+          // Foreground content
+          isLandscape
+              ? Row(
+                children: [
+                  Expanded(flex: 3, child: rulesList),
+                  const VerticalDivider(width: 1, color: Colors.black12),
+                  Expanded(
+                    flex: 2,
+                    child: Padding(
+                      padding: const EdgeInsets.all(24.0),
+                      child: Center(child: gpsPermissionWidget),
+                    ),
+                  ),
+                ],
+              )
+              : Column(
+                children: [Expanded(child: rulesList), gpsPermissionWidget],
+              ),
         ],
-      )
-          : rulesList,
-      bottomNavigationBar: isLandscape ? null : gpsPermissionWidget,
+      ),
     );
   }
 }

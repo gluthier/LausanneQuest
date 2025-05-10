@@ -10,7 +10,8 @@ class HomePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
 
     final titleWidget = const Text(
       'Lausanne\nQuest',
@@ -60,9 +61,9 @@ class HomePanel extends StatelessWidget {
           width: 240,
           child: ElevatedButton(
             onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const CreditsPanel()),
-              );
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const CreditsPanel()));
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.lightGreen.shade100,
@@ -92,29 +93,28 @@ class HomePanel extends StatelessWidget {
               ),
             ),
           ),
-          Container(
-            color: Colors.black.withOpacity(0.2),
-          ),
+          Container(color: Colors.black.withOpacity(0.2)),
           Center(
-            child: isLandscape
-                ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(child: Center(child: titleWidget)),
-                  Expanded(child: Center(child: buttonsWidget)),
-                ],
-              ),
-            )
-                : Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                titleWidget,
-                const SizedBox(height: 380),
-                buttonsWidget,
-              ],
-            ),
+            child:
+                isLandscape
+                    ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 32),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(child: Center(child: titleWidget)),
+                          Expanded(child: Center(child: buttonsWidget)),
+                        ],
+                      ),
+                    )
+                    : Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        titleWidget,
+                        const SizedBox(height: 380),
+                        buttonsWidget,
+                      ],
+                    ),
           ),
         ],
       ),

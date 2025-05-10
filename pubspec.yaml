@@ -71,6 +71,7 @@ flutter:
   assets:
     - .env
     - assets/lausanne_photo.png
+    - assets/lausanne_bw.png
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 

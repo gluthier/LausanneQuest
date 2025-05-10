@@ -13,7 +13,7 @@ class _EndPanelState extends State<EndPanel> {
     'Michel Courvoisier',
     'Pierre Lagrange',
     'Catherine Roux',
-    'Samuel Valais' // meurtrier
+    'Samuel Valais', // meurtrier
   ];
   final int correctIndex = 3;
   int? selectedIndex;
@@ -32,30 +32,33 @@ class _EndPanelState extends State<EndPanel> {
     if (!hasValidated) {
       setState(() {
         if (selectedIndex == null) {
-          resultMessage = 'Veuillez sélectionner un\u00B7e suspect\u00B7e en premier.';
+          resultMessage =
+              'Veuillez sélectionner un\u00B7e suspect\u00B7e en premier.';
         } else {
           hasValidated = true;
-          resultMessage = (selectedIndex == correctIndex)
-              ? 'Correct! Le meurtrier est bien Samuel Valais, l\'historien '
-              'descendant de l\'ancienne famille noble. Son mobile est puissant : '
-              'régler une vieille dette familiale à travers un acte symbolique, '
-              'vengeur et sanglant. Tous les indices convergent vers lui : le '
-              'couteau aux armoiries familiales retrouvé près du Château St-Maire, '
-              'sa fuite précipitée, et les tensions évoquées par les lettres et '
-              'documents retrouvés au Palais de Rumine.'
-              : 'Incorrect, vous n\'avez pas résolu le meurtre.';
+          resultMessage =
+              (selectedIndex == correctIndex)
+                  ? 'Correct! Le meurtrier est bien Samuel Valais, l\'historien '
+                      'descendant de l\'ancienne famille noble. Son mobile est puissant : '
+                      'régler une vieille dette familiale à travers un acte symbolique, '
+                      'vengeur et sanglant. Tous les indices convergent vers lui : le '
+                      'couteau aux armoiries familiales retrouvé près du Château St-Maire, '
+                      'sa fuite précipitée, et les tensions évoquées par les lettres et '
+                      'documents retrouvés au Palais de Rumine.'
+                  : 'Incorrect, vous n\'avez pas résolu le meurtre.';
         }
       });
     } else {
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const HomePanel()),
-      );
+      Navigator.of(
+        context,
+      ).pushReplacement(MaterialPageRoute(builder: (_) => const HomePanel()));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
 
     final grid = Expanded(
       child: GridView.builder(
@@ -73,12 +76,13 @@ class _EndPanelState extends State<EndPanel> {
 
           Color backgroundColor;
           if (showResult) {
-            backgroundColor = isSelected
-                ? (isCorrect ? Colors.green : Colors.red)
-                : Colors.blueGrey[100]!;
+            backgroundColor =
+                isSelected
+                    ? (isCorrect ? Colors.green : Colors.red)
+                    : Colors.blueGrey[100]!;
           } else {
             backgroundColor =
-            isSelected ? Colors.blue.shade100 : Colors.blueGrey[100]!;
+                isSelected ? Colors.blue.shade100 : Colors.blueGrey[100]!;
           }
 
           return GestureDetector(
@@ -111,7 +115,10 @@ class _EndPanelState extends State<EndPanel> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
-              color: resultMessage!.contains('Correct') ? Colors.green : Colors.red,
+              color:
+                  resultMessage!.contains('Correct')
+                      ? Colors.green
+                      : Colors.red,
             ),
           ),
           const SizedBox(height: 24),
@@ -119,7 +126,8 @@ class _EndPanelState extends State<EndPanel> {
         ElevatedButton(
           onPressed: _handleButtonPress,
           style: ElevatedButton.styleFrom(
-            backgroundColor: hasValidated ? Colors.lightGreen : Colors.blueAccent,
+            backgroundColor:
+                hasValidated ? Colors.lightGreen : Colors.blueAccent,
             padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 15),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
@@ -134,59 +142,100 @@ class _EndPanelState extends State<EndPanel> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Dénouement du jeu')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: isLandscape
-            ? Row(
-          children: [
-            Expanded(flex: 3, child: grid),
-            const VerticalDivider(width: 32),
-            Expanded(flex: 2, child: validationPanel),
-          ],
-        )
-            : Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              'Qui est le\u00B7a coupable?',
-              style: TextStyle(fontSize: 18),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 20),
-            grid,
-            const SizedBox(height: 16),
-            if (resultMessage != null) ...[
-              Text(
-                resultMessage!,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: resultMessage!.contains('Correct')
-                      ? Colors.green
-                      : Colors.red,
-                ),
-              ),
-              const SizedBox(height: 16),
-            ],
-            ElevatedButton(
-              onPressed: _handleButtonPress,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: hasValidated
-                    ? Colors.lightGreen
-                    : Colors.blueAccent,
-                padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 15),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              child: Text(
-                hasValidated ? 'Terminer' : 'Valider le choix',
-                style: const TextStyle(fontSize: 18, color: Colors.black),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: const Text('Dénouement du jeu'),
+        backgroundColor: Colors.transparent,
+      ),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Background image
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/lausanne_bw.png'),
+                fit: BoxFit.cover,
               ),
             ),
-          ],
-        ),
+          ),
+          // Semi-transparent overlay for readability (optional)
+          Container(color: Colors.white.withOpacity(0.8)),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child:
+                isLandscape
+                    ? Row(
+                      children: [
+                        Expanded(flex: 3, child: grid),
+                        const VerticalDivider(width: 32),
+                        Expanded(flex: 2, child: validationPanel),
+                      ],
+                    )
+                    : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: 16),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            top: MediaQuery.of(context).padding.top +
+                                kToolbarHeight +
+                                8,
+                            bottom: 20,
+                          ),
+                          child: const Text(
+                            'Qui est le ou la coupable?',
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                        grid,
+                        const SizedBox(height: 16),
+                        if (resultMessage != null) ...[
+                          Text(
+                            resultMessage!,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 16,
+                              color:
+                                  resultMessage!.contains('Correct')
+                                      ? Colors.green
+                                      : Colors.red,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                        ],
+                        ElevatedButton(
+                          onPressed: _handleButtonPress,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                                hasValidated
+                                    ? Colors.lightGreen
+                                    : Colors.blueAccent,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 60,
+                              vertical: 15,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: Text(
+                            hasValidated ? 'Terminer' : 'Valider le choix',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              color: Colors.black,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+          ),
+        ],
       ),
     );
   }
