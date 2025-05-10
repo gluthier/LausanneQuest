@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
     ),
     scaffoldBackgroundColor: const Color(0xFFF7F9FC),
     textTheme: const TextTheme(
-      titleLarge: TextStyle(fontSize: 64, fontWeight: FontWeight.bold, color: Colors.black87),
+      titleLarge: TextStyle(fontSize: 58, fontWeight: FontWeight.bold, color: Colors.black87),
       headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black87),
       headlineMedium: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black87),
       bodyLarge: TextStyle(fontSize: 18, color: Colors.black87),
