@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
-import 'package:lausanne_quest/game/repository/game_repository.dart';
 import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
 import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
 import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
@@ -11,18 +10,14 @@ import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import 'package:lausanne_quest/geolocation/views/game_map_view.dart';
 
-class CustomSlidingPanel extends StatelessWidget  {
+class CustomSlidingPanel extends StatelessWidget {
   const CustomSlidingPanel({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(
-          create: (_) => GameBloc(gameRepository: GameRepository()),
-        ),
-        BlocProvider(
-          create: (_) => GeolocationBloc(
+    return BlocProvider(
+      create:
+          (_) => GeolocationBloc(
             geolocationRepository: GeolocationRepository(
               geolocationAPI: GeolocationGeolocatorAPI(
                 accuracy: GeolocationAccuracy.high,
@@ -30,21 +25,20 @@ class CustomSlidingPanel extends StatelessWidget  {
               ),
             ),
           )..add(const GeolocationSubscriptionRequested()),
-        ),
-      ],
       child: const CustomSlidingPanelView(),
     );
   }
 }
 
 class CustomSlidingPanelView extends StatelessWidget {
-  const CustomSlidingPanelView({ super.key });
+  const CustomSlidingPanelView({super.key});
 
   final double RADIUS = 50.0;
 
   @override
   Widget build(BuildContext context) {
-    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Lausanne Quest')),
@@ -52,20 +46,19 @@ class CustomSlidingPanelView extends StatelessWidget {
         builder: (context, state) {
           final pois = state.POIs;
 
-          if (state.currentIndex >= pois.length) {
-            if (!state.hasReset) {
-              context.read<GameBloc>().add(const PrepareForReset());
-
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                context.read<GameBloc>().add(const ResetGame());
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => const EndPanel()),
-                );
-              });
-            }
-
-            return const Center(child: CircularProgressIndicator());
-          }
+          // if (state.currentIndex >= pois.length) {
+          //   if (!state.hasReset) {
+          //     context.read<GameBloc>().add(const PrepareForReset());
+          //
+          //     WidgetsBinding.instance.addPostFrameCallback((_) {
+          //       // context.read<GameBloc>().add(const ResetGame());
+          //       Navigator.of(context).push(
+          //           MaterialPageRoute(builder: (_) => const EndPanel()));
+          //     });
+          //   }
+          //
+          //   return const Center(child: CircularProgressIndicator());
+          // }
 
           final currentPoi = pois[state.currentIndex];
 
@@ -82,7 +75,12 @@ class CustomSlidingPanelView extends StatelessWidget {
                     final poiLat = currentPoi.location.latitude;
                     final poiLng = currentPoi.location.longitude;
 
-                    final distance = Geolocator.distanceBetween(playerLat, playerLng, poiLat, poiLng);
+                    final distance = Geolocator.distanceBetween(
+                      playerLat,
+                      playerLng,
+                      poiLat,
+                      poiLng,
+                    );
                     isWithinRadius = distance < RADIUS;
                   }
 
@@ -113,28 +111,59 @@ class CustomSlidingPanelView extends StatelessWidget {
                         isWithinRadius
                             ? currentPoi.description
                             : "Atteignez le point d'intérêt \"${currentPoi.locationName}\" pour découvrir les indices",
-                        style: const TextStyle(fontSize: 16, color: Colors.black87),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Colors.black87,
+                        ),
                       ),
                       const SizedBox(height: 20),
                       Center(
                         child: ElevatedButton(
-                          onPressed: isWithinRadius
-                              ? () => context.read<GameBloc>().add(
-                            POI_IsVisited(currentPoi.index),
-                          )
-                              : null,
+                          onPressed:
+                              isWithinRadius
+                                  ? () {
+                                    final bloc = context.read<GameBloc>();
+
+                                    if (!currentPoi.isVisited) {
+                                      bloc.add(POI_IsVisited(currentPoi.index));
+                                    }
+
+                                    final state = bloc.state;
+                                    if (state.currentIndex + 1 >= state.POIs.length /*&&
+                                        !state.hasReset*/) {
+                                      // bloc.add(const PrepareForReset());
+
+                                      WidgetsBinding.instance
+                                          .addPostFrameCallback((_) {
+                                            Navigator.of(context).push(
+                                              MaterialPageRoute(
+                                                builder:
+                                                    (_) => const EndPanel(),
+                                              ),
+                                            );
+                                          });
+                                    }
+                                  }
+                                  : null,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: !isWithinRadius || currentPoi.isVisited
-                                ? Colors.grey[400]
-                                : Colors.lightGreen,
-                            padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
+                            backgroundColor:
+                                !isWithinRadius || currentPoi.isVisited
+                                    ? Colors.grey[400]
+                                    : Colors.lightGreen,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 40,
+                              vertical: 14,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
                           child: Text(
-                            currentPoi.isVisited ? 'Visité' : 'Continuer',
-                            style: const TextStyle(fontSize: 16, color: Colors.white),
+                            'Continuer',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),
@@ -158,16 +187,15 @@ class CustomSlidingPanelView extends StatelessWidget {
           return SlidingUpPanel(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 10.0,
-              ),
+              BoxShadow(color: Colors.black26, blurRadius: 10.0),
             ],
             panel: chapterPanel,
             collapsed: Container(
               decoration: BoxDecoration(
                 color: Colors.blueGrey,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(24),
+                ),
               ),
               child: Center(
                 child: Padding(

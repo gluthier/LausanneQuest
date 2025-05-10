@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'dart:math';
 import 'package:lausanne_quest/game/model/poi.dart';
 import 'package:lausanne_quest/game/repository/game_repository.dart';
 
@@ -13,11 +14,9 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       : _gameRepository = gameRepository,
         super(GameState(
           POIs: gameRepository.fetchPOIs(),
-          currentIndex: 0,
-          hasReset: false)) {
+          currentIndex: 0)) {
 
     on<POI_IsVisited>(_onPOI_IsVisited);
-    on<PrepareForReset>(_onPrepareForReset);
     on<ResetGame>(_onResetGame);
   }
 
@@ -33,16 +32,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
     emit(GameState(
       POIs: updatedPOIs,
-      currentIndex: state.currentIndex + 1,
-      hasReset: state.hasReset
-    ));
-  }
-
-  void _onPrepareForReset(PrepareForReset event, Emitter<GameState> emit) {
-    emit(GameState(
-        POIs: state.POIs,
-        currentIndex: state.currentIndex,
-        hasReset: true
+      currentIndex: min(state.currentIndex + 1, state.POIs.length - 1),
     ));
   }
 
@@ -52,8 +42,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
     emit(GameState(
         POIs: resetPOIs,
-        currentIndex: 0,
-        hasReset: false
+        currentIndex: 0
     ));
   }
 }

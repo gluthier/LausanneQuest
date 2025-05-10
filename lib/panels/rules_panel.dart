@@ -5,9 +5,11 @@ import 'package:lausanne_quest/permission/bloc/permission_bloc.dart';
 import 'package:lausanne_quest/permission/repository/permission_repository.dart';
 import 'package:lausanne_quest/permission/widgets/permission_button.dart';
 import 'package:lausanne_quest/panels/sliding_panel.dart';
+import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 
 class RulesPanel extends StatelessWidget {
   const RulesPanel({super.key, required this.permissionRepository});
+  final PermissionRepository permissionRepository;
 
   static const List<Map<String, String>> _gameRules = [
     {
@@ -21,21 +23,19 @@ class RulesPanel extends StatelessWidget {
     {
       'title': 'Points d\'intérêt',
       'description':
-          'Visitez les différents lieux de la ville pour y récupérer des indices.',
+      'Visitez les différents lieux de la ville pour y récupérer des indices.',
     },
     {
       'title': 'Aveux, indices et preuves',
       'description':
-          'L\'histoire se dévoilera au fur et à mesure des indices trouvés.',
+      'L\'histoire se dévoilera au fur et à mesure des indices trouvés.',
     },
     {
       'title': 'Dénouement',
       'description':
-          'Désignez le ou la coupable une fois tous les indices récupérés.',
+      'Désignez le ou la coupable une fois tous les indices récupérés.',
     },
   ];
-
-  final PermissionRepository permissionRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +43,9 @@ class RulesPanel extends StatelessWidget {
         MediaQuery.of(context).orientation == Orientation.landscape;
 
     final rulesList = Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxHeight: 800, // Set this to the desired scrollable height
-        ),
+        constraints: const BoxConstraints(maxHeight: 800),
         child: Scrollbar(
           child: ListView.separated(
             shrinkWrap: true,
@@ -103,8 +101,7 @@ class RulesPanel extends StatelessWidget {
         listener: (context, state) {
           if (state.status == PermissionStatus.granted) {
             Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => CustomSlidingPanel()),
-              // (route) => false,
+              MaterialPageRoute(builder: (_) => const CustomSlidingPanel()),
             );
           }
         },
@@ -114,6 +111,37 @@ class RulesPanel extends StatelessWidget {
               case PermissionStatus.loading:
                 return const Center(child: CircularProgressIndicator());
               case PermissionStatus.granted:
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(12.0),
+                      child: Text(
+                        "Permission d'accès au GPS est authorisée.",
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 36.0),
+                      child: ElevatedButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const CustomSlidingPanel()),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.lightGreen,
+                          padding: EdgeInsets.symmetric(horizontal: 60, vertical: 15),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: Text(
+                          "Commencer",
+                          style: TextStyle(fontSize: 18, color: Colors.black),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
               case PermissionStatus.restricted:
               case PermissionStatus.limited:
               case PermissionStatus.provisional:
@@ -121,8 +149,8 @@ class RulesPanel extends StatelessWidget {
               case PermissionStatus.unknown:
                 return Column(
                   mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    const Padding(
+                  children: const [
+                    Padding(
                       padding: EdgeInsets.all(12.0),
                       child: Text(
                         "Permission d'accès au GPS requise.\nVeuillez accepter pour continuer.",
@@ -138,16 +166,15 @@ class RulesPanel extends StatelessWidget {
                     ),
                   ],
                 );
-
               case PermissionStatus.denied:
               case PermissionStatus.permanentlyDenied:
                 return Column(
                   mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
+                  children: [
                     const Padding(
                       padding: EdgeInsets.all(12.0),
                       child: Text(
-                        "Permission d'accès au GPS requise.\nVeuillez l'authoriser dans les options pour continuer.",
+                        "Permission d'accès au GPS requise.\nVeuillez l'autoriser dans les options pour continuer.",
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -156,9 +183,7 @@ class RulesPanel extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.lightGreen.shade100,
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 60,
-                          vertical: 15,
-                        ),
+                            horizontal: 60, vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -186,7 +211,6 @@ class RulesPanel extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background image
           Container(
             decoration: const BoxDecoration(
               image: DecorationImage(
@@ -195,26 +219,24 @@ class RulesPanel extends StatelessWidget {
               ),
             ),
           ),
-          // Semi-transparent overlay for readability (optional)
           Container(color: Colors.white.withOpacity(0.8)),
-          // Foreground content
           isLandscape
               ? Row(
-                children: [
-                  Expanded(flex: 3, child: rulesList),
-                  const VerticalDivider(width: 1, color: Colors.black12),
-                  Expanded(
-                    flex: 2,
-                    child: Padding(
-                      padding: const EdgeInsets.all(24.0),
-                      child: Center(child: gpsPermissionWidget),
-                    ),
-                  ),
-                ],
-              )
-              : Column(
-                children: [Expanded(child: rulesList), gpsPermissionWidget],
+            children: [
+              Expanded(flex: 3, child: rulesList),
+              const VerticalDivider(width: 1, color: Colors.black12),
+              Expanded(
+                flex: 2,
+                child: Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Center(child: gpsPermissionWidget),
+                ),
               ),
+            ],
+          )
+              : Column(
+            children: [Expanded(child: rulesList), gpsPermissionWidget],
+          ),
         ],
       ),
     );

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/panels/home_panel.dart';
 
 class EndPanel extends StatefulWidget {
@@ -49,9 +51,9 @@ class _EndPanelState extends State<EndPanel> {
         }
       });
     } else {
-      Navigator.of(
-        context,
-      ).pushReplacement(MaterialPageRoute(builder: (_) => const HomePanel()));
+      context.read<GameBloc>().add(const ResetGame());
+      Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const HomePanel()));
     }
   }
 
