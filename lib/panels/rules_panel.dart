@@ -206,7 +206,6 @@ class RulesPanel extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Déroulement du jeu'),
         backgroundColor: Colors.transparent,
-        centerTitle: true,
       ),
       body: Stack(
         fit: StackFit.expand,

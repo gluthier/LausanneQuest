@@ -52,7 +52,7 @@ class CreditsPanel extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-          title: const Text('Crédits'),
+        title: const Text('Crédits'),
         backgroundColor: Colors.transparent,
       ),
       body: Stack(

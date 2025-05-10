@@ -6,6 +6,7 @@ import 'package:lausanne_quest/geolocation/api/geolocator_api.dart';
 import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
 import 'package:lausanne_quest/geolocation/repository/geolocation_repository.dart';
 import 'package:lausanne_quest/panels/end_panel.dart';
+import 'package:lausanne_quest/panels/home_panel.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import 'package:lausanne_quest/geolocation/views/game_map_view.dart';
@@ -41,25 +42,75 @@ class CustomSlidingPanelView extends StatelessWidget {
         MediaQuery.of(context).orientation == Orientation.landscape;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Lausanne Quest')),
+      appBar: AppBar(
+          title: const Text('Lausanne Quest'),
+          actions: [
+            Builder(
+              builder: (context) => IconButton(
+                icon: const Icon(Icons.menu),
+                onPressed: () => Scaffold.of(context).openEndDrawer(),
+              ),
+            ),
+          ],
+      ),
+      endDrawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.blue),
+              child: Text(
+                'Menu',
+                style: TextStyle(color: Colors.white, fontSize: 24),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text('Accueil'),
+              onTap: () {
+                Navigator.pop(context);
+                context.read<GameBloc>().add(const ResetGame());
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (_) => HomePanel()),
+                      (route) => false,
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.refresh),
+              title: const Text('Recommencer'),
+              onTap: () {
+                Navigator.pop(context);
+                context.read<GameBloc>().add(const ResetGame());
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.next_plan_outlined),
+              title: const Text('Valider le chapitre'),
+              onTap: () {
+                Navigator.pop(context);
+                GameBloc bloc = context.read<GameBloc>();
+                int currentIndex = bloc.state.currentIndex;
+
+                if (currentIndex >= bloc.state.POIs.length - 1) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const EndPanel(),
+                      ),
+                    );
+                  });
+                } else {
+                  bloc.add(POI_IsVisited(currentIndex));
+                }
+              },
+            ),
+          ],
+        ),
+      ),
       body: BlocBuilder<GameBloc, GameState>(
         builder: (context, state) {
           final pois = state.POIs;
-
-          // if (state.currentIndex >= pois.length) {
-          //   if (!state.hasReset) {
-          //     context.read<GameBloc>().add(const PrepareForReset());
-          //
-          //     WidgetsBinding.instance.addPostFrameCallback((_) {
-          //       // context.read<GameBloc>().add(const ResetGame());
-          //       Navigator.of(context).push(
-          //           MaterialPageRoute(builder: (_) => const EndPanel()));
-          //     });
-          //   }
-          //
-          //   return const Center(child: CircularProgressIndicator());
-          // }
-
           final currentPoi = pois[state.currentIndex];
 
           final chapterPanel = Padding(
@@ -108,7 +159,7 @@ class CustomSlidingPanelView extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        isWithinRadius
+                        isWithinRadius || currentPoi.isVisited
                             ? currentPoi.description
                             : "Atteignez le point d'intérêt \"${currentPoi.locationName}\" pour découvrir les indices",
                         style: const TextStyle(
@@ -129,10 +180,7 @@ class CustomSlidingPanelView extends StatelessWidget {
                                     }
 
                                     final state = bloc.state;
-                                    if (state.currentIndex + 1 >= state.POIs.length /*&&
-                                        !state.hasReset*/) {
-                                      // bloc.add(const PrepareForReset());
-
+                                    if (state.currentIndex + 1 >= state.POIs.length) {
                                       WidgetsBinding.instance
                                           .addPostFrameCallback((_) {
                                             Navigator.of(context).push(
@@ -147,7 +195,7 @@ class CustomSlidingPanelView extends StatelessWidget {
                                   : null,
                           style: ElevatedButton.styleFrom(
                             backgroundColor:
-                                !isWithinRadius || currentPoi.isVisited
+                                !isWithinRadius
                                     ? Colors.grey[400]
                                     : Colors.lightGreen,
                             padding: const EdgeInsets.symmetric(
