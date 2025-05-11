@@ -63,6 +63,19 @@ class QuickActionDrawer extends StatelessWidget {
               }
             },
           ),
+          ListTile(
+            leading: const Icon(Icons.skip_next),
+            title: const Text('Tout terminer'),
+            onTap: () {
+              Navigator.pop(context);
+              context.read<GameBloc>().add(const FinishAllPOIs());
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const EndPanel()));
+              });
+            },
+          ),
         ],
       ),
     );

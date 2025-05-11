@@ -17,6 +17,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
           currentIndex: 0)) {
 
     on<POI_IsVisited>(_onPOI_IsVisited);
+    on<FinishAllPOIs>(_onFinishAllPOIs);
     on<ResetGame>(_onResetGame);
   }
 
@@ -41,6 +42,16 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     emit(GameState(
       POIs: updatedPOIs,
       currentIndex: min(state.currentIndex + 1, state.POIs.length - 1),
+    ));
+  }
+
+  void _onFinishAllPOIs(FinishAllPOIs event, Emitter<GameState> emit) {
+    final finishedPOIs = state.POIs.map((poi) =>
+        poi.copyWith(isVisited: true)).toList();
+
+    emit(GameState(
+      POIs: finishedPOIs,
+      currentIndex: state.POIs.length - 1,
     ));
   }
 
