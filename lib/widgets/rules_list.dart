@@ -30,7 +30,7 @@ class RulesList extends StatelessWidget {
                 ),
                 child: ListTile(
                   contentPadding: const EdgeInsets.symmetric(
-                    vertical: 4.0,
+                    vertical: 0.0,
                     horizontal: 16.0,
                   ),
                   leading: CircleAvatar(
