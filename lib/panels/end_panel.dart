@@ -38,7 +38,7 @@ class _EndPanelState extends State<EndPanel> {
           hasValidated = true;
           hasValidatedAndIsCorrect = (selectedIndex == correctIndex);
           resultMessage =
-            hasValidatedAndIsCorrect
+              hasValidatedAndIsCorrect
                   ? 'Correct! Le meurtrier est bien Samuel Valais, l\'historien '
                       'descendant de l\'ancienne famille noble. Son mobile est puissant : '
                       'régler une vieille dette familiale à travers un acte symbolique, '
@@ -59,20 +59,20 @@ class _EndPanelState extends State<EndPanel> {
 
   @override
   Widget build(BuildContext context) {
-    List<String> suspects =
-      context.read<GameBloc>().getSuspects();
+    List<String> suspects = context.read<GameBloc>().getSuspects();
 
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
 
-    final grid = Expanded(
+    final grid = SizedBox(
+      height: 320, // Fixed height regardless of selection
       child: GridView.builder(
         itemCount: suspects.length,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
-          childAspectRatio: 1,
+          childAspectRatio: 2.2,
         ),
         itemBuilder: (context, index) {
           final isSelected = selectedIndex == index;
@@ -84,9 +84,9 @@ class _EndPanelState extends State<EndPanel> {
             backgroundColor =
                 isSelected
                     ? (isCorrect
-                        ? Theme.of(context).colorScheme.secondary
+                        ? Colors.green
                         : Theme.of(context).colorScheme.error)
-                    : Colors.blueGrey[100]!;
+                    : Theme.of(context).colorScheme.surfaceContainerHighest;
           } else {
             backgroundColor =
                 isSelected
@@ -179,7 +179,6 @@ class _EndPanelState extends State<EndPanel> {
                     ],
                   )
                   : Column(
-                    mainAxisSize: MainAxisSize.min,
                     children: [
                       const SizedBox(height: 16),
                       Padding(
@@ -202,46 +201,49 @@ class _EndPanelState extends State<EndPanel> {
                         ),
                       ),
                       grid,
-                      const SizedBox(height: 16),
                       if (resultMessage != null) ...[
+                        const SizedBox(height: 16),
                         Text(
                           resultMessage!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 16,
                             color:
-                              hasValidatedAndIsCorrect
-                                    ? Colors.green
-                                    : Colors.red,
+                                hasValidatedAndIsCorrect
+                                    ? Theme.of(context).colorScheme.secondary
+                                    : Theme.of(context).colorScheme.error,
                           ),
                         ),
-                        const SizedBox(height: 16),
                       ],
-                      SizedBox(
-                        width: 240,
-                        child: ElevatedButton(
-                          onPressed: _handleButtonPress,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor:
-                                hasValidated
-                                    ? hasValidatedAndIsCorrect
-                                        ? Theme.of(context).colorScheme.primary
-                                        : Theme.of(context).colorScheme.secondary
-                                    : Theme.of(context).colorScheme.primary,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 60,
-                              vertical: 15,
+                      const Spacer(), // pushes the button down
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 24.0),
+                        child: SizedBox(
+                          width: 240,
+                          child: ElevatedButton(
+                            onPressed: _handleButtonPress,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor:
+                                  hasValidated
+                                      ? hasValidatedAndIsCorrect
+                                          ? Theme.of(context).colorScheme.primary
+                                          : Theme.of(context).colorScheme.secondary
+                                      : Theme.of(context).colorScheme.primary,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 60,
+                                vertical: 15,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
                             ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                          child: Text(
-                            hasValidated ? 'Terminer' : 'Valider',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.labelLarge?.copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                            child: Text(
+                              hasValidated ? 'Terminer' : 'Valider',
+                              style: Theme.of(
+                                context,
+                              ).textTheme.labelLarge?.copyWith(
+                                color: Theme.of(context).colorScheme.onPrimary,
+                              ),
                             ),
                           ),
                         ),
