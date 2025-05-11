@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/panels/end_panel.dart';
 import 'package:lausanne_quest/panels/home_panel.dart';
+import 'package:lausanne_quest/panels/game_panel.dart';
 
 class QuickActionDrawer extends StatelessWidget {
   const QuickActionDrawer({super.key});
@@ -31,8 +32,8 @@ class QuickActionDrawer extends StatelessWidget {
               Navigator.pop(context);
               context.read<GameBloc>().add(const ResetGame());
               Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute(builder: (_) => HomePanel()),
-                    (route) => false,
+                MaterialPageRoute(builder: (_) => const HomePanel()),
+                ModalRoute.withName('/'),
               );
             },
           ),
@@ -42,6 +43,11 @@ class QuickActionDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pop(context);
               context.read<GameBloc>().add(const ResetGame());
+
+              final currentRoute = ModalRoute.of(context)?.settings.name;
+              if (currentRoute == '/end') {
+                Navigator.pop(context);
+              }
             },
           ),
           ListTile(
@@ -54,9 +60,7 @@ class QuickActionDrawer extends StatelessWidget {
 
               if (currentIndex >= bloc.state.POIs.length - 1) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
-                  Navigator.of(
-                    context,
-                  ).push(MaterialPageRoute(builder: (_) => const EndPanel()));
+                  Navigator.of(context).pushNamed('/end');
                 });
               } else {
                 bloc.add(POI_IsVisited(currentIndex));
@@ -70,9 +74,7 @@ class QuickActionDrawer extends StatelessWidget {
               Navigator.pop(context);
               context.read<GameBloc>().add(const FinishAllPOIs());
               WidgetsBinding.instance.addPostFrameCallback((_) {
-                Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => const EndPanel()));
+                Navigator.of(context).pushNamed('/end');
               });
             },
           ),

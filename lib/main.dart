@@ -3,6 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/game/repository/game_repository.dart';
+import 'package:lausanne_quest/panels/credits_panel.dart';
+import 'package:lausanne_quest/panels/end_panel.dart';
+import 'package:lausanne_quest/panels/rules_panel.dart';
+import 'package:lausanne_quest/panels/game_panel.dart';
 import 'panels/home_panel.dart';
 
 Future main() async {
@@ -63,8 +67,15 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Lausanne Quest',
       theme: colorTheme,
-      home: HomePanel(),
       debugShowCheckedModeBanner: false,
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const HomePanel(),
+        '/rules': (context) => const RulesPanel(),
+        '/credits': (context) => const CreditsPanel(),
+        '/game': (context) => const GamePanel(),
+        '/end': (context) => const EndPanel(),
+      },
     );
   }
 }

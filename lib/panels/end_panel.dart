@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/panels/home_panel.dart';
+import 'package:lausanne_quest/widgets/quick_action_drawer.dart';
 import 'package:lausanne_quest/widgets/themed_background.dart';
 
 class EndPanel extends StatefulWidget {
@@ -163,6 +164,7 @@ class _EndPanelState extends State<EndPanel> {
         title: const Text('Dénouement du jeu'),
         backgroundColor: Colors.transparent,
       ),
+      endDrawer: QuickActionDrawer(),
       body: ThemedBackground(
         dimmed: 0.8,
         child: Padding(

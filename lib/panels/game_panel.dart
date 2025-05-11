@@ -10,8 +10,8 @@ import 'package:sliding_up_panel/sliding_up_panel.dart';
 
 import 'package:lausanne_quest/geolocation/views/game_map_view.dart';
 
-class CustomSlidingPanel extends StatelessWidget {
-  const CustomSlidingPanel({super.key});
+class GamePanel extends StatelessWidget {
+  const GamePanel({super.key});
 
   @override
   Widget build(BuildContext context) {

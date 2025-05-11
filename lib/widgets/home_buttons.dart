@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lausanne_quest/panels/credits_panel.dart';
 import 'package:lausanne_quest/panels/rules_panel.dart';
-import 'package:lausanne_quest/permission/api/permission_handler_api.dart';
-import 'package:lausanne_quest/permission/bloc/permission_bloc.dart';
-import 'package:lausanne_quest/permission/repository/permission_repository.dart';
 
 class HomeButtons extends StatelessWidget {
   const HomeButtons({super.key});
@@ -16,18 +13,8 @@ class HomeButtons extends StatelessWidget {
         SizedBox(
           width: 240,
           child: ElevatedButton(
-            onPressed: () async {
-              final repo = PermissionRepository(
-                permissionAPI: PermissionHandlerAPI(),
-              );
-              final status = await repo.checkPermissionStatus(
-                PermissionType.locationWhenInUse,
-              );
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => RulesPanel(permissionRepository: repo),
-                ),
-              );
+            onPressed: () {
+              Navigator.of(context).pushNamed('/rules');
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.primary,
@@ -49,9 +36,7 @@ class HomeButtons extends StatelessWidget {
           width: 240,
           child: ElevatedButton(
             onPressed: () {
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const CreditsPanel()));
+              Navigator.of(context).pushNamed('/credits');
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.secondary,

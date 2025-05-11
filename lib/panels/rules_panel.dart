@@ -2,12 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lausanne_quest/permission/widgets/gps_permission_widget.dart';
 import 'package:lausanne_quest/widgets/rules_list.dart';
 import 'package:lausanne_quest/widgets/themed_background.dart';
-import 'package:lausanne_quest/permission/repository/permission_repository.dart';
 
 class RulesPanel extends StatelessWidget {
-  const RulesPanel({super.key, required this.permissionRepository});
-
-  final PermissionRepository permissionRepository;
+  const RulesPanel({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +13,7 @@ class RulesPanel extends StatelessWidget {
 
     final rulesList = RulesList();
 
-    final gpsPermissionWidget =
-      GpsPermissionWidget(permissionRepository: permissionRepository);
+    final gpsPermissionWidget = GpsPermissionWidget();
 
     return Scaffold(
       extendBodyBehindAppBar: true,
