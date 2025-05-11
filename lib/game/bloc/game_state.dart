@@ -11,4 +11,14 @@ class GameState extends Equatable {
 
   @override
   List<Object> get props => [POIs, currentIndex];
+
+  GameState copyWith({
+    List<POI>? POIs,
+    int? currentIndex,
+  }) {
+    return GameState(
+      POIs: POIs ?? this.POIs,
+      currentIndex: currentIndex ?? this.currentIndex,
+    );
+  }
 }

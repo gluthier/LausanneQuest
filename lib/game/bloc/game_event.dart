@@ -16,6 +16,11 @@ class POI_IsVisited extends GameEvent {
   List<Object> get props => [index];
 }
 
+class POI_SelectByIndex extends GameEvent {
+  final int index;
+  const POI_SelectByIndex(this.index);
+}
+
 class FinishAllPOIs extends GameEvent {
   const FinishAllPOIs();
 }

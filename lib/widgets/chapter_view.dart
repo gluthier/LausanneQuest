@@ -54,7 +54,7 @@ class ChapterView extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  currentPoi.chapter,
+                  "${currentPoi.chapter} - ${currentPoi.locationName}",
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -65,43 +65,39 @@ class ChapterView extends StatelessWidget {
                   isWithinRadius || currentPoi.isVisited
                       ? currentPoi.description
                       : "Atteignez le point d'intérêt \"${currentPoi.locationName}\" pour découvrir les indices",
-                  style: const TextStyle(
-                    fontSize: 16,
-                    color: Colors.black87,
-                  ),
+                  style: const TextStyle(fontSize: 16, color: Colors.black87),
                 ),
                 const SizedBox(height: 20),
                 Center(
                   child: ElevatedButton(
                     onPressed:
-                    isWithinRadius
-                        ? () {
-                      final bloc = context.read<GameBloc>();
+                        isWithinRadius
+                            ? () {
+                              final bloc = context.read<GameBloc>();
 
-                      if (!currentPoi.isVisited) {
-                        bloc.add(POI_IsVisited(currentPoi.index));
-                      }
+                              if (!currentPoi.isVisited) {
+                                bloc.add(POI_IsVisited(currentPoi.index));
+                              }
 
-                      final state = bloc.state;
-                      if (state.currentIndex + 1 >=
-                          state.POIs.length) {
-                        WidgetsBinding.instance
-                            .addPostFrameCallback((_) {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder:
-                                  (_) => const EndPanel(),
-                            ),
-                          );
-                        });
-                      }
-                    }
-                        : null,
+                              final state = bloc.state;
+                              if (state.currentIndex + 1 >= state.POIs.length) {
+                                WidgetsBinding.instance.addPostFrameCallback((
+                                  _,
+                                ) {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (_) => const EndPanel(),
+                                    ),
+                                  );
+                                });
+                              }
+                            }
+                            : null,
                     style: ElevatedButton.styleFrom(
                       backgroundColor:
-                      !isWithinRadius
-                          ? Theme.of(context).disabledColor
-                          : Theme.of(context).colorScheme.primary,
+                          !isWithinRadius || currentPoi.isVisited
+                              ? Theme.of(context).disabledColor
+                              : Theme.of(context).colorScheme.primary,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 40,
                         vertical: 14,
@@ -112,9 +108,7 @@ class ChapterView extends StatelessWidget {
                     ),
                     child: Text(
                       'Valider',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelLarge?.copyWith(
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: Theme.of(context).colorScheme.onPrimary,
                         fontSize: 16,
                       ),
@@ -128,4 +122,4 @@ class ChapterView extends StatelessWidget {
       ),
     );
   }
-  }
+}

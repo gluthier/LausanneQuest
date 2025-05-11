@@ -89,7 +89,7 @@ class CustomSlidingPanelView extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Text(
-                    currentPoi.chapter,
+                    "${currentPoi.chapter} - ${currentPoi.locationName}",
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: Theme.of(context).colorScheme.onPrimary,
                     ),

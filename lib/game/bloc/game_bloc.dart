@@ -17,6 +17,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
           currentIndex: 0)) {
 
     on<POI_IsVisited>(_onPOI_IsVisited);
+    on<POI_SelectByIndex>(_onPOI_SelectByIndex);
     on<FinishAllPOIs>(_onFinishAllPOIs);
     on<ResetGame>(_onResetGame);
   }
@@ -43,6 +44,12 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       POIs: updatedPOIs,
       currentIndex: min(state.currentIndex + 1, state.POIs.length - 1),
     ));
+  }
+
+  void _onPOI_SelectByIndex(POI_SelectByIndex event, Emitter<GameState> emit) {
+    if (event.index >= 0 && event.index < state.POIs.length) {
+      emit(state.copyWith(currentIndex: event.index));
+    }
   }
 
   void _onFinishAllPOIs(FinishAllPOIs event, Emitter<GameState> emit) {
