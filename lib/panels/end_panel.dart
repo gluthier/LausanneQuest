@@ -178,78 +178,75 @@ class _EndPanelState extends State<EndPanel> {
                       Expanded(flex: 2, child: validationPanel),
                     ],
                   )
-                  : Column(
-                    children: [
+                  : SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        top: MediaQuery.of(context).padding.top + kToolbarHeight + 8,
+                        bottom: 20,
+                      ),
+                      child: Text(
+                        'Qui est le ou la coupable?',
+                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).colorScheme.onBackground,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    grid,
+                    if (resultMessage != null) ...[
                       const SizedBox(height: 16),
                       Padding(
-                        padding: EdgeInsets.only(
-                          top:
-                              MediaQuery.of(context).padding.top +
-                              kToolbarHeight +
-                              8,
-                          bottom: 20,
-                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 12.0),
                         child: Text(
-                          'Qui est le ou la coupable?',
-                          style: Theme.of(
-                            context,
-                          ).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Theme.of(context).colorScheme.onBackground,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                      grid,
-                      if (resultMessage != null) ...[
-                        const SizedBox(height: 16),
-                        Text(
                           resultMessage!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 16,
-                            color:
-                                hasValidatedAndIsCorrect
-                                    ? Theme.of(context).colorScheme.secondary
-                                    : Theme.of(context).colorScheme.error,
-                          ),
-                        ),
-                      ],
-                      const Spacer(), // pushes the button down
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 24.0),
-                        child: SizedBox(
-                          width: 240,
-                          child: ElevatedButton(
-                            onPressed: _handleButtonPress,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor:
-                                  hasValidated
-                                      ? hasValidatedAndIsCorrect
-                                          ? Theme.of(context).colorScheme.primary
-                                          : Theme.of(context).colorScheme.secondary
-                                      : Theme.of(context).colorScheme.primary,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 60,
-                                vertical: 15,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                            child: Text(
-                              hasValidated ? 'Terminer' : 'Valider',
-                              style: Theme.of(
-                                context,
-                              ).textTheme.labelLarge?.copyWith(
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              ),
-                            ),
+                            color: hasValidatedAndIsCorrect
+                                ? Theme.of(context).colorScheme.secondary
+                                : Theme.of(context).colorScheme.error,
                           ),
                         ),
                       ),
                     ],
-                  ),
+                    const SizedBox(height: 24),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 24.0),
+                      child: SizedBox(
+                        width: 240,
+                        child: ElevatedButton(
+                          onPressed: _handleButtonPress,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: hasValidated
+                                ? hasValidatedAndIsCorrect
+                                ? Theme.of(context).colorScheme.primary
+                                : Theme.of(context).colorScheme.secondary
+                                : Theme.of(context).colorScheme.primary,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 60,
+                              vertical: 15,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: Text(
+                            hasValidated ? 'Terminer' : 'Valider',
+                            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
         ),
       ),
     );
