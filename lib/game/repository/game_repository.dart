@@ -4,6 +4,43 @@ import "package:latlong2/latlong.dart";
 class GameRepository {
   const GameRepository();
 
+  List<String> fetchSuspects() {
+    return [
+      'Michel Courvoisier',
+      'Pierre Lagrange',
+      'Catherine Roux',
+      'Samuel Valais', // meurtrier
+    ];
+  }
+
+  List<Map<String, String>> fetchGameRules() {
+    return [
+      {
+        'title': 'Objectif',
+        'description': 'Élucidez le meurtre du Guet de Lausanne.',
+      },
+      {
+        'title': 'Départ',
+        'description': 'Dirigez vous au quartier du Flon pour démarrer le jeu.',
+      },
+      {
+        'title': 'Points d\'intérêt',
+        'description':
+        'Visitez les différents lieux de la ville pour y récupérer des indices.',
+      },
+      {
+        'title': 'Aveux, indices et preuves',
+        'description':
+        'L\'histoire se dévoilera au fur et à mesure des indices trouvés.',
+      },
+      {
+        'title': 'Dénouement',
+        'description':
+        'Désignez le ou la coupable une fois tous les indices récupérés.',
+      },
+    ];
+  }
+
   List<POI> fetchPOIs() {
     return [
       POI(0, "Chapitre 1", "Le Flon", LatLng(46.520487, 6.6300153),

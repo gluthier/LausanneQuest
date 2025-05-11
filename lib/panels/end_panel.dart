@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/panels/home_panel.dart';
+import 'package:lausanne_quest/widgets/themed_background.dart';
 
 class EndPanel extends StatefulWidget {
   const EndPanel({super.key});
@@ -11,22 +12,18 @@ class EndPanel extends StatefulWidget {
 }
 
 class _EndPanelState extends State<EndPanel> {
-  final List<String> suspects = [
-    'Michel Courvoisier',
-    'Pierre Lagrange',
-    'Catherine Roux',
-    'Samuel Valais', // meurtrier
-  ];
   final int correctIndex = 3;
   int? selectedIndex;
   String? resultMessage;
   bool hasValidated = false;
+  bool hasValidatedAndIsCorrect = false;
 
   void _selectSuspect(int index) {
     setState(() {
       selectedIndex = index;
       resultMessage = null;
       hasValidated = false;
+      hasValidatedAndIsCorrect = false;
     });
   }
 
@@ -38,8 +35,9 @@ class _EndPanelState extends State<EndPanel> {
               'Veuillez sélectionner un\u00B7e suspect\u00B7e en premier.';
         } else {
           hasValidated = true;
+          hasValidatedAndIsCorrect = (selectedIndex == correctIndex);
           resultMessage =
-              (selectedIndex == correctIndex)
+            hasValidatedAndIsCorrect
                   ? 'Correct! Le meurtrier est bien Samuel Valais, l\'historien '
                       'descendant de l\'ancienne famille noble. Son mobile est puissant : '
                       'régler une vieille dette familiale à travers un acte symbolique, '
@@ -50,7 +48,7 @@ class _EndPanelState extends State<EndPanel> {
                   : 'Incorrect, vous n\'avez pas résolu le meurtre.';
         }
       });
-    } else {
+    } else if (hasValidatedAndIsCorrect) {
       context.read<GameBloc>().add(const ResetGame());
       Navigator.of(
         context,
@@ -60,6 +58,9 @@ class _EndPanelState extends State<EndPanel> {
 
   @override
   Widget build(BuildContext context) {
+    List<String> suspects =
+      context.read<GameBloc>().getSuspects();
+
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
 
@@ -99,7 +100,10 @@ class _EndPanelState extends State<EndPanel> {
               decoration: BoxDecoration(
                 color: backgroundColor,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Theme.of(context).dividerColor, width: 1),
+                border: Border.all(
+                  color: Theme.of(context).dividerColor,
+                  width: 1,
+                ),
               ),
               child: Center(
                 child: Text(
@@ -145,9 +149,9 @@ class _EndPanelState extends State<EndPanel> {
           ),
           child: Text(
             hasValidated ? 'Terminer' : 'Valider le choix',
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
-              )
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onPrimary,
+            ),
           ),
         ),
       ],
@@ -159,74 +163,69 @@ class _EndPanelState extends State<EndPanel> {
         title: const Text('Dénouement du jeu'),
         backgroundColor: Colors.transparent,
       ),
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Background image
-          Container(
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/lausanne_bw.png'),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          // Semi-transparent overlay for readability (optional)
-          Container(color: Colors.white.withOpacity(0.8)),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child:
-                isLandscape
-                    ? Row(
-                      children: [
-                        Expanded(flex: 3, child: grid),
-                        const VerticalDivider(width: 32),
-                        Expanded(flex: 2, child: validationPanel),
-                      ],
-                    )
-                    : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const SizedBox(height: 16),
-                        Padding(
-                          padding: EdgeInsets.only(
-                            top:
-                                MediaQuery.of(context).padding.top +
-                                kToolbarHeight +
-                                8,
-                            bottom: 20,
+      body: ThemedBackground(
+        dimmed: 0.8,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child:
+              isLandscape
+                  ? Row(
+                    children: [
+                      Expanded(flex: 3, child: grid),
+                      const VerticalDivider(width: 32),
+                      Expanded(flex: 2, child: validationPanel),
+                    ],
+                  )
+                  : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const SizedBox(height: 16),
+                      Padding(
+                        padding: EdgeInsets.only(
+                          top:
+                              MediaQuery.of(context).padding.top +
+                              kToolbarHeight +
+                              8,
+                          bottom: 20,
+                        ),
+                        child: Text(
+                          'Qui est le ou la coupable?',
+                          style: Theme.of(
+                            context,
+                          ).textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.onBackground,
                           ),
-                          child: Text(
-                            'Qui est le ou la coupable?',
-                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Theme.of(context).colorScheme.onBackground,
-                            ),
-                            textAlign: TextAlign.center,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      grid,
+                      const SizedBox(height: 16),
+                      if (resultMessage != null) ...[
+                        Text(
+                          resultMessage!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 16,
+                            color:
+                              hasValidatedAndIsCorrect
+                                    ? Colors.green
+                                    : Colors.red,
                           ),
                         ),
-                        grid,
                         const SizedBox(height: 16),
-                        if (resultMessage != null) ...[
-                          Text(
-                            resultMessage!,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 16,
-                              color:
-                                  resultMessage!.contains('Correct')
-                                      ? Colors.green
-                                      : Colors.red,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                        ],
-                        ElevatedButton(
+                      ],
+                      SizedBox(
+                        width: 240,
+                        child: ElevatedButton(
                           onPressed: _handleButtonPress,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: hasValidated
-                                ? Theme.of(context).colorScheme.secondary
-                                : Theme.of(context).colorScheme.primary,
+                            backgroundColor:
+                                hasValidated
+                                    ? hasValidatedAndIsCorrect
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(context).colorScheme.secondary
+                                    : Theme.of(context).colorScheme.primary,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 60,
                               vertical: 15,
@@ -236,16 +235,18 @@ class _EndPanelState extends State<EndPanel> {
                             ),
                           ),
                           child: Text(
-                            hasValidated ? 'Terminer' : 'Valider le choix',
-                            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            hasValidated ? 'Terminer' : 'Valider',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelLarge?.copyWith(
                               color: Theme.of(context).colorScheme.onPrimary,
                             ),
                           ),
                         ),
-                      ],
-                    ),
-          ),
-        ],
+                      ),
+                    ],
+                  ),
+        ),
       ),
     );
   }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lausanne_quest/widgets/lausanne_quest_title.dart';
+import 'package:lausanne_quest/widgets/themed_background.dart';
 
 class CreditsPanel extends StatelessWidget {
   const CreditsPanel({super.key});
@@ -8,23 +10,15 @@ class CreditsPanel extends StatelessWidget {
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
 
-    final title = Text(
-      'Lausanne\nQuest',
-      textAlign: TextAlign.center,
-      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-        color: Colors.black87,
-        fontFamily: 'Insomnia',
-        letterSpacing: 1.2,
-      )
-    );
+    final title = LausanneQuestTitle(isBlackText: true);
 
     final description = Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Text(
-          'Application développée dans le cadre du cours Advance Mobile Application au semestre de printemps 2025, dans le cadre du Master of Science in Engineering de la HES-SO.',
-          textAlign: TextAlign.left,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5),
-        )
+      padding: const EdgeInsets.all(24.0),
+      child: Text(
+        'Application développée dans le cadre du cours Advance Mobile Application au semestre de printemps 2025, dans le cadre du Master of Science in Engineering de la HES-SO.',
+        textAlign: TextAlign.left,
+        style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5),
+      ),
     );
 
     final contributors = Column(
@@ -32,9 +26,9 @@ class CreditsPanel extends StatelessWidget {
       children: [
         Text(
           'Contributeurs',
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-          )
+          style: Theme.of(
+            context,
+          ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         SizedBox(height: 20),
         Text(
@@ -56,45 +50,33 @@ class CreditsPanel extends StatelessWidget {
         foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
         backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
       ),
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Background image
-          Container(
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/lausanne_bw.png'),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          Container(color: Colors.white.withOpacity(0.8)),
-          Center(
-            child:
-                isLandscape
-                    ? Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          title,
-                          const SizedBox(height: 40),
-                          description,
-                        ],
-                      ),
-                    )
-                    : Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+      body: ThemedBackground(
+        dimmed: 0.8,
+        child: Center(
+          child:
+              isLandscape
+                  ? Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         title,
                         const SizedBox(height: 40),
                         description,
-                        const SizedBox(height: 100),
-                        contributors,
                       ],
                     ),
-          ),
-        ],
+                  )
+                  : Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      title,
+                      const SizedBox(height: 40),
+                      description,
+                      const SizedBox(height: 100),
+                      contributors,
+                    ],
+                  ),
+        ),
       ),
     );
   }

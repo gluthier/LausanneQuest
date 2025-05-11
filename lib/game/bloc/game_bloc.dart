@@ -20,6 +20,14 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     on<ResetGame>(_onResetGame);
   }
 
+  List<String> getSuspects() {
+    return _gameRepository.fetchSuspects();
+  }
+
+  List<Map<String, String>> getGameRules() {
+    return _gameRepository.fetchGameRules();
+  }
+
   void _onPOI_IsVisited(POI_IsVisited event, Emitter<GameState> emit) {
     final updatedPOIs = List<POI>.from(state.POIs);
 

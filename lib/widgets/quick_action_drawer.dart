@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lausanne_quest/game/bloc/game_bloc.dart';
+import 'package:lausanne_quest/panels/end_panel.dart';
+import 'package:lausanne_quest/panels/home_panel.dart';
+
+class QuickActionDrawer extends StatelessWidget {
+  const QuickActionDrawer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          DrawerHeader(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            child: Text(
+              'Raccourcis',
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                color: Theme.of(context).colorScheme.onPrimary,
+              ),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.home),
+            title: const Text('Aller à l\'accueil'),
+            onTap: () {
+              Navigator.pop(context);
+              context.read<GameBloc>().add(const ResetGame());
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => HomePanel()),
+                    (route) => false,
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.autorenew),
+            title: const Text('Recommencer'),
+            onTap: () {
+              Navigator.pop(context);
+              context.read<GameBloc>().add(const ResetGame());
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.next_plan_outlined),
+            title: const Text('Valider le chapitre'),
+            onTap: () {
+              Navigator.pop(context);
+              GameBloc bloc = context.read<GameBloc>();
+              int currentIndex = bloc.state.currentIndex;
+
+              if (currentIndex >= bloc.state.POIs.length - 1) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (_) => const EndPanel()));
+                });
+              } else {
+                bloc.add(POI_IsVisited(currentIndex));
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+  }
