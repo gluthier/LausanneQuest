@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/panels/end_panel.dart';
 
 class ChapterView extends StatelessWidget {
@@ -64,7 +65,7 @@ class ChapterView extends StatelessWidget {
                 Text(
                   isWithinRadius || currentPoi.isVisited
                       ? currentPoi.description
-                      : "Atteignez le point d'intérêt \"${currentPoi.locationName}\" pour découvrir les indices",
+                      : AppLocalizations.of(context)!.gameReachPOIMessage,
                   style: const TextStyle(fontSize: 16, color: Colors.black87),
                 ),
                 const SizedBox(height: 20),
@@ -107,7 +108,7 @@ class ChapterView extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      'Valider',
+                      AppLocalizations.of(context)!.gameValidate,
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: Theme.of(context).colorScheme.onPrimary,
                         fontSize: 16,

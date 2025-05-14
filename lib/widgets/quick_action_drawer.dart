@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/panels/end_panel.dart';
 import 'package:lausanne_quest/panels/home_panel.dart';
 import 'package:lausanne_quest/panels/game_panel.dart';
@@ -19,7 +20,7 @@ class QuickActionDrawer extends StatelessWidget {
               color: Theme.of(context).colorScheme.primary,
             ),
             child: Text(
-              'Raccourcis',
+              AppLocalizations.of(context)!.drawerShortcuts,
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 color: Theme.of(context).colorScheme.onPrimary,
               ),
@@ -27,7 +28,7 @@ class QuickActionDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.home),
-            title: const Text('Aller à l\'accueil'),
+            title: Text(AppLocalizations.of(context)!.drawerGoToHomeScreen),
             onTap: () {
               Navigator.pop(context);
               context.read<GameBloc>().add(const ResetGame());
@@ -39,7 +40,7 @@ class QuickActionDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.autorenew),
-            title: const Text('Recommencer'),
+            title: Text(AppLocalizations.of(context)!.drawerRestart),
             onTap: () {
               Navigator.pop(context);
               context.read<GameBloc>().add(const ResetGame());
@@ -52,7 +53,7 @@ class QuickActionDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.next_plan_outlined),
-            title: const Text('Valider le chapitre'),
+            title: Text(AppLocalizations.of(context)!.drawerValidateCurrentChapter),
             onTap: () {
               Navigator.pop(context);
               GameBloc bloc = context.read<GameBloc>();
@@ -69,7 +70,7 @@ class QuickActionDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.skip_next),
-            title: const Text('Tout terminer'),
+            title: Text(AppLocalizations.of(context)!.drawerFinishAll),
             onTap: () {
               Navigator.pop(context);
               context.read<GameBloc>().add(const FinishAllPOIs());

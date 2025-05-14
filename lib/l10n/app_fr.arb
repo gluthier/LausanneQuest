@@ -1,0 +1,81 @@
+{
+  "homeInfo": "Enquêtez à travers la ville\n pour résoudre le meutre du\n Guet de Lausanne.",
+  "homeStart": "Commencer",
+  "homeCredits": "Crédits",
+
+  "creditsTitle": "Crédits",
+  "creditsInfo": "Application développée dans le cadre du cours Advance Mobile Application au semestre de printemps 2025, dans le cadre du Master of Science in Engineering de la HES-SO.",
+  "creditsContributorsLabel": "Contributeurs",
+  "creditsSimon": "Simon Walther @SimWalther",
+  "creditsGabriel": "Gabriel Luthier @gluthier",
+
+  "rulesTitle": "Déroulement du jeu",
+  "rule1Title": "Objectif",
+  "rule1Description": "Élucidez le meurtre du Guet de Lausanne.",
+  "rule2Title": "Départ",
+  "rule2Description": "Dirigez vous au quartier du Flon pour démarrer le jeu.",
+  "rule3Title": "Points d'intérêt",
+  "rule3Description": "Visitez les différents lieux de la ville pour y récupérer des indices.",
+  "rule4Title": "Aveux, indices et preuves",
+  "rule4Description": "L'histoire se dévoilera au fur et à mesure des indices trouvés.",
+  "rule5Title": "Dénouement",
+  "rule5Description": "Désignez le ou la coupable une fois tous les indices récupérés.",
+  "rulesPermissionAuthorised": "Permission d'accès au GPS est authorisée.",
+  "rulesContinue": "Continuer",
+  "rulesStart": "Commencer",
+  "rulesNeedPermission": "Permission d'accès au GPS requise.\nVeuillez accepter pour continuer.",
+  "rulesNeedPermissionFromOptions": "Permission d'accès au GPS requise.\nVeuillez l'autoriser dans les options pour continuer.",
+  "rulesOpenSettings": "Ouvrir les options",
+
+  "gameTitle": "Lausanne Quest",
+  "gameReachPOIMessage": "Atteignez le point d'intérêt pour découvrir les indices.",
+  "gameValidate": "Valider",
+  "gameErrorGettingGeolocation": "Géolocalisation impossible",
+
+  "poiChapter1Name": "Chapitre 1",
+  "poiChapter1Location": "Le Flon",
+  "poiChapter1Description": "Le corps d'un veilleur du Guet est retrouvé dans une ruelle sombre du quartier animé du Flon. Un témoin affirme avoir aperçu une silhouette encapuchonnée s'enfuyant précipitamment. Au sol, un vieux billet de cinéma avec l'inscription « Montbenon » suggère la piste initiale.",
+
+  "poiChapter2Name": "Chapitre 2",
+  "poiChapter2Location": "Esplanade de Montbenon",
+  "poiChapter2Description": "Près de l'ancien Casino, les enquêteurs trouvent une lettre déchirée évoquant une dette impayée signée des initiales « M.C. ». Des empreintes de pas fraîches conduisent à une confrontation possible à l’Église Saint-François. Ici, un premier suspect est identifié : Michel Courvoisier, un commerçant endetté ayant eu récemment des démêlés avec le veilleur.",
+
+  "poiChapter3Name": "Chapitre 3",
+  "poiChapter3Location": "Église Saint-François",
+  "poiChapter3Description": "Près de l'entrée de l'église, un carnet noir avec les initiales « P.L. » est découvert près d'une bougie encore chaude. Des indices contenus dans le carnet mentionnent un rendez-vous secret à la Place de la Palud. Un deuxième suspect apparaît : Pierre Lagrange, un ancien collègue jaloux du veilleur.",
+
+  "poiChapter4Name": "Chapitre 4",
+  "poiChapter4Location": "Place de la Palud",
+  "poiChapter4Description": "L'horloge animée bloque mystérieusement sur l'heure exacte du crime. Au pied de la fontaine, une bague en argent gravée d'un symbole étrange renvoie à une secte active autour de la Cathédrale. Un troisième suspect potentiel, Catherine Roux, membre connue de ce groupe mystérieux, devient centrale à l'enquête.",
+
+  "poiChapter5Name": "Chapitre 5",
+  "poiChapter5Location": "Cathédrale",
+  "poiChapter5Description": "Un fragment de tissu accroché à une gargouille révèle des signes d'une lutte violente. Une clé ancienne gravée « St-Maire » découverte sur les lieux pointe vers le château voisin. Une lettre anonyme évoque également un quatrième suspect : Samuel Valais, historien et descendant d'une ancienne famille noble liée au Château St-Maire.",
+
+  "poiChapter6Name": "Chapitre 6",
+  "poiChapter6Location": "Château St-Maire",
+  "poiChapter6Description": "Aux abords du château, un couteau ensanglanté portant les armoiries de la famille Valais est découvert. Samuel Valais est aperçu quittant précipitamment les lieux, renforçant ainsi les soupçons. Un document cacheté trouvé sur place évoque une dette familiale liée au Palais de Rumine.",
+
+  "poiChapter7Name": "Chapitre 7",
+  "poiChapter7Location": "Palais de Rumine",
+  "poiChapter7Description": "Dans une salle reculée du Palais de Rumine, une peinture ancienne révèle une rivalité féroce entre les familles Valais et Courvoisier, remontant à plusieurs générations. À proximité, une lettre confidentielle découverte récemment laisse entendre que Catherine Roux pourrait être liée à cette ancienne querelle familiale par ses propres ancêtres. Enfin, un registre historique dévoile que Pierre Lagrange s'intéressait intensément aux archives du Guet, cherchant manifestement à dissimuler un passé embarrassant. Ces dernières révélations tissent un réseau complexe de mobiles et de suspects potentiels.",
+
+  "drawerShortcuts": "Raccourcis",
+  "drawerGoToHomeScreen": "Aller à l'accueil",
+  "drawerRestart": "Recommencer",
+  "drawerValidateCurrentChapter": "Valider le chapitre",
+  "drawerFinishAll": "Tout terminer",
+
+  "endTitle": "Dénouement du jeu",
+  "endSubtitle": "Qui est le ou la coupable?",
+  "endSelectFirstSuspect": "Veuillez sélectionner un\u00B7e suspect\u00B7e en premier.",
+  "endIncorrectGuess": "Incorrect, vous n'avez pas résolu le meurtre.",
+  "endCorrectGuess": "Correct! Le meurtrier est bien Samuel Valais, l'historien descendant de l'ancienne famille noble. Son mobile est puissant : régler une vieille dette familiale à travers un acte symbolique, vengeur et sanglant. Tous les indices convergent vers lui : le couteau aux armoiries familiales retrouvé près du Château St-Maire, sa fuite précipitée, et les tensions évoquées par les lettres et documents retrouvés au Palais de Rumine.",
+  "endValidate": "Valider",
+  "endEnd": "Terminer",
+
+  "suspectMichel": "Michel Courvoisier",
+  "suspectPierre": "Pierre Lagrange",
+  "suspectCatherine": "Catherine Roux",
+  "suspectSamuel": "Samuel Valais"
+}

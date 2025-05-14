@@ -9,7 +9,7 @@ class RulesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Map<String, String>> gameRules =
-      context.read<GameBloc>().getGameRules();
+      context.read<GameBloc>().getGameRules(context);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),

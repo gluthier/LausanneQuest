@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/geolocation/bloc/geolocation_bloc.dart';
 import 'package:lausanne_quest/geolocation/widgets/geolocation.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 
 class GameMap extends StatelessWidget {
   const GameMap({super.key});
@@ -25,8 +26,8 @@ class GameMapView extends StatelessWidget {
                child: CircularProgressIndicator(),
              );
            } else if (state.status == GeolocationStatus.failure) {
-             return const Center(
-               child: Text("Error getting geolocation!"),
+             return Center(
+               child: Text(AppLocalizations.of(context)!.gameErrorGettingGeolocation),
              );
            } else {
              return BlocBuilder<GameBloc, GameState>(

@@ -1,0 +1,85 @@
+{
+  "helloWorld": "Hello World!",
+  "@helloWorld": {
+    "description": "The conventional newborn programmer greeting"
+  },
+  "homeInfo": "Investigate across the city\n to solve the murder of the\n Lausanne Watchman.",
+  "homeStart": "Start",
+  "homeCredits": "Credits",
+
+  "creditsTitle": "Credits",
+  "creditsInfo": "Application developed as part of the Advanced Mobile Application course in the spring semester of 2025, within the framework of the Master of Science in Engineering at HES-SO.",
+  "creditsContributorsLabel": "Contributors",
+  "creditsSimon": "Simon Walther @SimWalther",
+  "creditsGabriel": "Gabriel Luthier @gluthier",
+
+  "rulesTitle": "Game Overview",
+  "rule1Title": "Objective",
+  "rule1Description": "Solve the murder of the Lausanne Watchman.",
+  "rule2Title": "Start",
+  "rule2Description": "Head to the Flon district to start the game.",
+  "rule3Title": "Points of Interest",
+  "rule3Description": "Visit different locations in the city to gather clues.",
+  "rule4Title": "Confessions, Clues, and Evidence",
+  "rule4Description": "The story will unfold progressively as you find clues.",
+  "rule5Title": "Resolution",
+  "rule5Description": "Identify the culprit once all clues have been gathered.",
+  "rulesPermissionAuthorised": "GPS access permission granted.",
+  "rulesContinue": "Continue",
+  "rulesStart": "Start",
+  "rulesNeedPermission": "GPS access permission required.\nPlease accept to continue.",
+  "rulesNeedPermissionFromOptions": "GPS access permission required.\nPlease enable it in settings to continue.",
+  "rulesOpenSettings": "Open Settings",
+
+  "gameTitle": "Lausanne Quest",
+  "gameReachPOIMessage": "Reach the point of interest to discover clues.",
+  "gameValidate": "Validate",
+  "gameErrorGettingGeolocation": "Error getting geolocation",
+
+  "poiChapter1Name": "Chapter 1",
+  "poiChapter1Location": "Le Flon",
+  "poiChapter1Description": "The body of a Watchman is found in a dark alley in the lively Flon district. A witness claims to have seen a hooded figure fleeing hastily. On the ground, an old cinema ticket marked 'Montbenon' provides the initial lead.",
+
+  "poiChapter2Name": "Chapter 2",
+  "poiChapter2Location": "Esplanade de Montbenon",
+  "poiChapter2Description": "Near the old Casino, investigators find a torn letter mentioning an unpaid debt signed with the initials 'M.C.' Fresh footprints suggest a possible confrontation at the Saint-François Church. Here, a first suspect is identified: Michel Courvoisier, an indebted shopkeeper recently involved in disputes with the Watchman.",
+
+  "poiChapter3Name": "Chapter 3",
+  "poiChapter3Location": "Saint-François Church",
+  "poiChapter3Description": "Near the church entrance, a black notebook with the initials 'P.L.' is discovered beside a still-warm candle. Clues within the notebook mention a secret meeting at Place de la Palud. A second suspect emerges: Pierre Lagrange, a former colleague jealous of the Watchman.",
+
+  "poiChapter4Name": "Chapter 4",
+  "poiChapter4Location": "Place de la Palud",
+  "poiChapter4Description": "The animated clock mysteriously stops exactly at the time of the crime. At the base of the fountain, a silver ring engraved with a strange symbol points to a cult active around the Cathedral. A third potential suspect, Catherine Roux, a known member of this mysterious group, becomes central to the investigation.",
+
+  "poiChapter5Name": "Chapter 5",
+  "poiChapter5Location": "Cathedral",
+  "poiChapter5Description": "A piece of fabric caught on a gargoyle indicates signs of a violent struggle. An old key engraved 'St-Maire' found nearby points toward the neighboring castle. An anonymous letter also mentions a fourth suspect: Samuel Valais, historian and descendant of an old noble family linked to Château St-Maire.",
+
+  "poiChapter6Name": "Chapter 6",
+  "poiChapter6Location": "Château St-Maire",
+  "poiChapter6Description": "Near the castle, a bloodied knife bearing the Valais family coat of arms is discovered. Samuel Valais is seen hurriedly leaving the scene, further reinforcing suspicions. A sealed document found at the site mentions a family debt related to Palais de Rumine.",
+
+  "poiChapter7Name": "Chapter 7",
+  "poiChapter7Location": "Palais de Rumine",
+  "poiChapter7Description": "In a remote room of Palais de Rumine, an ancient painting reveals a fierce rivalry between the Valais and Courvoisier families, dating back generations. Nearby, a recently discovered confidential letter suggests Catherine Roux could be connected to this historical family feud through her own ancestors. Finally, historical records show that Pierre Lagrange had a deep interest in the Watch's archives, apparently attempting to hide an embarrassing past. These final revelations weave together a complex network of motives and potential suspects.",
+
+  "drawerShortcuts": "Shortcuts",
+  "drawerGoToHomeScreen": "Go to Home",
+  "drawerRestart": "Restart",
+  "drawerValidateCurrentChapter": "Validate Chapter",
+  "drawerFinishAll": "Finish All",
+
+  "endTitle": "Game Resolution",
+  "endSubtitle": "Who is the culprit?",
+  "endSelectFirstSuspect": "Please select a suspect first.",
+  "endIncorrectGuess": "Incorrect, you have not solved the murder.",
+  "endCorrectGuess": "Correct! The murderer is indeed Samuel Valais, the historian descended from an old noble family. His motive is powerful: settling an old family debt through a symbolic, vengeful, and bloody act. All clues point to him: the knife bearing family emblems found near Château St-Maire, his hurried escape, and tensions revealed through letters and documents discovered at Palais de Rumine.",
+  "endValidate": "Validate",
+  "endEnd": "Finish",
+
+  "suspectMichel": "Michel Courvoisier",
+  "suspectPierre": "Pierre Lagrange",
+  "suspectCatherine": "Catherine Roux",
+  "suspectSamuel": "Samuel Valais"
+}

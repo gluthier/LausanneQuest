@@ -7,6 +7,15 @@ abstract class GameEvent extends Equatable {
   List<Object> get props => [];
 }
 
+class InitializeGame extends GameEvent {
+  final BuildContext context;
+
+  const InitializeGame(this.context);
+
+  @override
+  List<Object> get props => [context];
+}
+
 class POI_IsVisited extends GameEvent {
   final int index;
 

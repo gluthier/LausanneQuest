@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/panels/home_panel.dart';
 import 'package:lausanne_quest/widgets/quick_action_drawer.dart';
 import 'package:lausanne_quest/widgets/themed_background.dart';
@@ -33,20 +34,14 @@ class _EndPanelState extends State<EndPanel> {
       setState(() {
         if (selectedIndex == null) {
           resultMessage =
-              'Veuillez sélectionner un\u00B7e suspect\u00B7e en premier.';
+              AppLocalizations.of(context)!.endSelectFirstSuspect;
         } else {
           hasValidated = true;
           hasValidatedAndIsCorrect = (selectedIndex == correctIndex);
           resultMessage =
               hasValidatedAndIsCorrect
-                  ? 'Correct! Le meurtrier est bien Samuel Valais, l\'historien '
-                      'descendant de l\'ancienne famille noble. Son mobile est puissant : '
-                      'régler une vieille dette familiale à travers un acte symbolique, '
-                      'vengeur et sanglant. Tous les indices convergent vers lui : le '
-                      'couteau aux armoiries familiales retrouvé près du Château St-Maire, '
-                      'sa fuite précipitée, et les tensions évoquées par les lettres et '
-                      'documents retrouvés au Palais de Rumine.'
-                  : 'Incorrect, vous n\'avez pas résolu le meurtre.';
+                  ? AppLocalizations.of(context)!.endCorrectGuess
+                  : AppLocalizations.of(context)!.endIncorrectGuess;
         }
       });
     } else if (hasValidatedAndIsCorrect) {
@@ -59,7 +54,7 @@ class _EndPanelState extends State<EndPanel> {
 
   @override
   Widget build(BuildContext context) {
-    List<String> suspects = context.read<GameBloc>().getSuspects();
+    List<String> suspects = context.read<GameBloc>().getSuspects(context);
 
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
@@ -149,7 +144,9 @@ class _EndPanelState extends State<EndPanel> {
             ),
           ),
           child: Text(
-            hasValidated ? 'Terminer' : 'Valider le choix',
+            hasValidated
+                ? AppLocalizations.of(context)!.endEnd
+                : AppLocalizations.of(context)!.endValidate,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
               color: Theme.of(context).colorScheme.onPrimary,
             ),
@@ -161,7 +158,7 @@ class _EndPanelState extends State<EndPanel> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text('Dénouement du jeu'),
+        title: Text(AppLocalizations.of(context)!.endTitle),
         backgroundColor: Colors.transparent,
       ),
       endDrawer: QuickActionDrawer(),
@@ -189,7 +186,7 @@ class _EndPanelState extends State<EndPanel> {
                         bottom: 20,
                       ),
                       child: Text(
-                        'Qui est le ou la coupable?',
+                        AppLocalizations.of(context)!.endSubtitle,
                         style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: Theme.of(context).colorScheme.onBackground,
@@ -236,7 +233,9 @@ class _EndPanelState extends State<EndPanel> {
                             ),
                           ),
                           child: Text(
-                            hasValidated ? 'Terminer' : 'Valider',
+                            hasValidated
+                                ? AppLocalizations.of(context)!.endEnd
+                                : AppLocalizations.of(context)!.endValidate,
                             style: Theme.of(context).textTheme.labelLarge?.copyWith(
                               color: Theme.of(context).colorScheme.onPrimary,
                             ),

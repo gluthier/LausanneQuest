@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/widgets/home_buttons.dart';
 import 'package:lausanne_quest/widgets/lausanne_quest_title.dart';
 import 'package:lausanne_quest/widgets/themed_background.dart';
@@ -16,9 +18,7 @@ class HomePanel extends StatelessWidget {
     final description = Padding(
       padding: const EdgeInsets.all(24.0),
       child: Text(
-        'Enquêtez à travers la ville\n'
-        'pour résoudre le meutre du\n'
-        'Guet de Lausanne.',
+        AppLocalizations.of(context)!.homeInfo,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
           color: Theme.of(context).colorScheme.onSecondary,

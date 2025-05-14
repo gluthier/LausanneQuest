@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/permission/widgets/gps_permission_widget.dart';
 import 'package:lausanne_quest/widgets/rules_list.dart';
 import 'package:lausanne_quest/widgets/themed_background.dart';
@@ -18,7 +19,7 @@ class RulesPanel extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text('Déroulement du jeu'),
+        title: Text(AppLocalizations.of(context)!.rulesTitle),
         backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
       ),

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'dart:math';
@@ -13,21 +14,27 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   GameBloc({required GameRepository gameRepository})
       : _gameRepository = gameRepository,
         super(GameState(
-          POIs: gameRepository.fetchPOIs(),
+          POIs: [], // will be set with event InitializeGame
           currentIndex: 0)) {
 
+    on<InitializeGame>(_onInitializeGame);
     on<POI_IsVisited>(_onPOI_IsVisited);
     on<POI_SelectByIndex>(_onPOI_SelectByIndex);
     on<FinishAllPOIs>(_onFinishAllPOIs);
     on<ResetGame>(_onResetGame);
   }
 
-  List<String> getSuspects() {
-    return _gameRepository.fetchSuspects();
+  List<String> getSuspects(context) {
+    return _gameRepository.fetchSuspects(context);
   }
 
-  List<Map<String, String>> getGameRules() {
-    return _gameRepository.fetchGameRules();
+  List<Map<String, String>> getGameRules(context) {
+    return _gameRepository.fetchGameRules(context);
+  }
+
+  void _onInitializeGame(InitializeGame event, Emitter<GameState> emit) {
+    final pois = _gameRepository.fetchPOIs(event.context);
+    emit(GameState(POIs: pois, currentIndex: 0));
   }
 
   void _onPOI_IsVisited(POI_IsVisited event, Emitter<GameState> emit) {

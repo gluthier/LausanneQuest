@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/game/repository/game_repository.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/panels/credits_panel.dart';
 import 'package:lausanne_quest/panels/end_panel.dart';
 import 'package:lausanne_quest/panels/rules_panel.dart';
@@ -64,10 +66,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.read<GameBloc>().add(InitializeGame(context));
+
     return MaterialApp(
       title: 'Lausanne Quest',
       theme: colorTheme,
       debugShowCheckedModeBanner: false,
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: [
+        Locale('en'), // English
+        Locale('fr'), // Français
+      ],
       initialRoute: '/',
       routes: {
         '/': (context) => const HomePanel(),

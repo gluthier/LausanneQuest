@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/panels/credits_panel.dart';
 import 'package:lausanne_quest/panels/rules_panel.dart';
 
@@ -24,7 +25,7 @@ class HomeButtons extends StatelessWidget {
               ),
             ),
             child: Text(
-              'Démarrer',
+              AppLocalizations.of(context)!.homeStart,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
                 color: Theme.of(context).colorScheme.onPrimary,
               ),
@@ -46,7 +47,7 @@ class HomeButtons extends StatelessWidget {
               ),
             ),
             child: Text(
-              'Crédits',
+              AppLocalizations.of(context)!.homeCredits,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
                 color: Theme.of(context).colorScheme.onSecondary,
               ),

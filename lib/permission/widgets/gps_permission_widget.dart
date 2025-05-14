@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/panels/game_panel.dart';
 import 'package:lausanne_quest/permission/api/permission_handler_api.dart';
 import 'package:lausanne_quest/permission/bloc/permission_bloc.dart';
@@ -38,7 +39,7 @@ class GpsPermissionWidget extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.all(12.0),
                       child: Text(
-                        "Permission d'accès au GPS est authorisée.",
+                        AppLocalizations.of(context)!.rulesPermissionAuthorised,
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -63,8 +64,8 @@ class GpsPermissionWidget extends StatelessWidget {
                           builder: (context, gameState) {
                             return Text(
                               gameState.currentIndex > 0
-                                  ? "Continuer"
-                                  : "Commencer",
+                                  ? AppLocalizations.of(context)!.rulesContinue
+                                  : AppLocalizations.of(context)!.rulesStart,
                               style: Theme.of(
                                 context,
                               ).textTheme.labelLarge?.copyWith(
@@ -88,7 +89,7 @@ class GpsPermissionWidget extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.all(12.0),
                       child: Text(
-                        "Permission d'accès au GPS requise.\nVeuillez accepter pour continuer.",
+                        AppLocalizations.of(context)!.rulesNeedPermission,
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -99,8 +100,8 @@ class GpsPermissionWidget extends StatelessWidget {
                           return PermissionRequestButton(
                             text:
                             gameState.currentIndex > 0
-                                ? "Continuer"
-                                : "Commencer",
+                                ? AppLocalizations.of(context)!.rulesContinue
+                                : AppLocalizations.of(context)!.rulesStart,
                             permissionType: PermissionType.locationWhenInUse,
                           );
                         },
@@ -116,7 +117,7 @@ class GpsPermissionWidget extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.all(12.0),
                       child: Text(
-                        "Permission d'accès au GPS requise.\nVeuillez l'autoriser dans les options pour continuer.",
+                        AppLocalizations.of(context)!.rulesNeedPermissionFromOptions,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
@@ -137,7 +138,7 @@ class GpsPermissionWidget extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          "Ouvrir les options",
+                          AppLocalizations.of(context)!.rulesOpenSettings,
                           style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             color:
                             Theme.of(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/widgets/lausanne_quest_title.dart';
 import 'package:lausanne_quest/widgets/themed_background.dart';
 
@@ -15,7 +16,7 @@ class CreditsPanel extends StatelessWidget {
     final description = Padding(
       padding: const EdgeInsets.all(24.0),
       child: Text(
-        'Application développée dans le cadre du cours Advance Mobile Application au semestre de printemps 2025, dans le cadre du Master of Science in Engineering de la HES-SO.',
+        AppLocalizations.of(context)!.creditsInfo,
         textAlign: TextAlign.left,
         style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5),
       ),
@@ -25,19 +26,19 @@ class CreditsPanel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
-          'Contributeurs',
+          AppLocalizations.of(context)!.creditsContributorsLabel,
           style: Theme.of(
             context,
           ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         SizedBox(height: 20),
         Text(
-          'Simon Walther @SimWalther',
+          AppLocalizations.of(context)!.creditsSimon,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 18),
         ),
         SizedBox(height: 10),
         Text(
-          'Gabriel Luthier @gluthier',
+          AppLocalizations.of(context)!.creditsGabriel,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 18),
         ),
       ],
@@ -46,7 +47,7 @@ class CreditsPanel extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text('Crédits'),
+        title: Text(AppLocalizations.of(context)!.creditsTitle),
         foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
         backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
       ),
