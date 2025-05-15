@@ -95,12 +95,6 @@ abstract class AppLocalizations {
     Locale('fr')
   ];
 
-  /// The conventional newborn programmer greeting
-  ///
-  /// In en, this message translates to:
-  /// **'Hello World!'**
-  String get helloWorld;
-
   /// No description provided for @homeInfo.
   ///
   /// In en, this message translates to:
@@ -118,6 +112,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credits'**
   String get homeCredits;
+
+  /// No description provided for @homeEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get homeEnglish;
+
+  /// No description provided for @homeFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get homeFrench;
 
   /// No description provided for @creditsTitle.
   ///

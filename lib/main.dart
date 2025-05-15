@@ -4,6 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:lausanne_quest/game/bloc/game_bloc.dart';
 import 'package:lausanne_quest/game/repository/game_repository.dart';
+import 'package:lausanne_quest/l10n/local_cubit.dart';
 import 'package:lausanne_quest/l10n/app_localizations.dart';
 import 'package:lausanne_quest/panels/credits_panel.dart';
 import 'package:lausanne_quest/panels/end_panel.dart';
@@ -18,8 +19,11 @@ Future main() async {
   final gameRepository = GameRepository();
 
   runApp(
-    BlocProvider(
-      create: (_) => GameBloc(gameRepository: gameRepository),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => GameBloc(gameRepository: gameRepository)),
+        BlocProvider(create: (_) => LocaleCubit()),
+      ],
       child: MyApp(),
     ),
   );
@@ -36,9 +40,21 @@ class MyApp extends StatelessWidget {
     ),
     scaffoldBackgroundColor: const Color(0xFFF7F9FC),
     textTheme: const TextTheme(
-      titleLarge: TextStyle(fontSize: 58, fontWeight: FontWeight.bold, color: Colors.black87),
-      headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black87),
-      headlineMedium: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black87),
+      titleLarge: TextStyle(
+        fontSize: 58,
+        fontWeight: FontWeight.bold,
+        color: Colors.black87,
+      ),
+      headlineLarge: TextStyle(
+        fontSize: 32,
+        fontWeight: FontWeight.bold,
+        color: Colors.black87,
+      ),
+      headlineMedium: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+        color: Colors.black87,
+      ),
       bodyLarge: TextStyle(fontSize: 18, color: Colors.black87),
       bodySmall: TextStyle(fontSize: 16, color: Colors.black87),
       labelLarge: TextStyle(fontSize: 18, color: Colors.black54),
@@ -48,7 +64,7 @@ class MyApp extends StatelessWidget {
       foregroundColor: Colors.black87,
       elevation: 0,
       centerTitle: true,
-      titleTextStyle: TextStyle(fontSize: 22, color: Colors.black87)
+      titleTextStyle: TextStyle(fontSize: 22, color: Colors.black87),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
@@ -68,27 +84,32 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     context.read<GameBloc>().add(InitializeGame(context));
 
-    return MaterialApp(
-      title: 'Lausanne Quest',
-      theme: colorTheme,
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: [
-        Locale('en'), // English
-        Locale('fr'), // Français
-      ],
-      initialRoute: '/',
-      routes: {
-        '/': (context) => const HomePanel(),
-        '/rules': (context) => const RulesPanel(),
-        '/credits': (context) => const CreditsPanel(),
-        '/game': (context) => const GamePanel(),
-        '/end': (context) => const EndPanel(),
+    return BlocBuilder<LocaleCubit, Locale>(
+      builder: (context, locale) {
+        return MaterialApp(
+          title: 'Lausanne Quest',
+          theme: colorTheme,
+          debugShowCheckedModeBanner: false,
+          locale: locale,
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: [
+            Locale('en'), // English
+            Locale('fr'), // Français
+          ],
+          initialRoute: '/',
+          routes: {
+            '/': (context) => const HomePanel(),
+            '/rules': (context) => const RulesPanel(),
+            '/credits': (context) => const CreditsPanel(),
+            '/game': (context) => const GamePanel(),
+            '/end': (context) => const EndPanel(),
+          },
+        );
       },
     );
   }

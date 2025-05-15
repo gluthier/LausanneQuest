@@ -1,11 +1,9 @@
 {
-  "helloWorld": "Hello World!",
-  "@helloWorld": {
-    "description": "The conventional newborn programmer greeting"
-  },
   "homeInfo": "Investigate across the city\n to solve the murder of the\n Lausanne Watchman.",
   "homeStart": "Start",
   "homeCredits": "Credits",
+  "homeEnglish": "English",
+  "homeFrench": "French",
 
   "creditsTitle": "Credits",
   "creditsInfo": "Application developed as part of the Advanced Mobile Application course in the spring semester of 2025, within the framework of the Master of Science in Engineering at HES-SO.",

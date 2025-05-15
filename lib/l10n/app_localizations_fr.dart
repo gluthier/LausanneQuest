@@ -9,9 +9,6 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get helloWorld => 'Hello World!';
-
-  @override
   String get homeInfo => 'Enquêtez à travers la ville\n pour résoudre le meutre du\n Guet de Lausanne.';
 
   @override
@@ -19,6 +16,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeCredits => 'Crédits';
+
+  @override
+  String get homeEnglish => 'Anglais';
+
+  @override
+  String get homeFrench => 'Français';
 
   @override
   String get creditsTitle => 'Crédits';

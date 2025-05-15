@@ -2,6 +2,8 @@
   "homeInfo": "Enquêtez à travers la ville\n pour résoudre le meutre du\n Guet de Lausanne.",
   "homeStart": "Commencer",
   "homeCredits": "Crédits",
+  "homeEnglish": "Anglais",
+  "homeFrench": "Français",
 
   "creditsTitle": "Crédits",
   "creditsInfo": "Application développée dans le cadre du cours Advance Mobile Application au semestre de printemps 2025, dans le cadre du Master of Science in Engineering de la HES-SO.",

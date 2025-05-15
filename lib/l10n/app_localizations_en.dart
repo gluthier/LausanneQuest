@@ -9,9 +9,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get helloWorld => 'Hello World!';
-
-  @override
   String get homeInfo => 'Investigate across the city\n to solve the murder of the\n Lausanne Watchman.';
 
   @override
@@ -19,6 +16,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeCredits => 'Credits';
+
+  @override
+  String get homeEnglish => 'English';
+
+  @override
+  String get homeFrench => 'French';
 
   @override
   String get creditsTitle => 'Credits';

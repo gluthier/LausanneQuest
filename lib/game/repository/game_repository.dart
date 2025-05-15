@@ -40,6 +40,10 @@ class GameRepository {
   }
 
   List<POI> fetchPOIs(context) {
+    if (context == null || AppLocalizations.of(context) == null) {
+      return [];
+    }
+
     return [
       POI(0,
           AppLocalizations.of(context)!.poiChapter1Name,

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:lausanne_quest/l10n/app_localizations.dart';
+import 'package:lausanne_quest/l10n/local_cubit.dart';
 import 'package:lausanne_quest/widgets/home_buttons.dart';
 import 'package:lausanne_quest/widgets/lausanne_quest_title.dart';
+import 'package:lausanne_quest/widgets/switch_language.dart';
 import 'package:lausanne_quest/widgets/themed_background.dart';
 
 class HomePanel extends StatelessWidget {
@@ -27,6 +30,8 @@ class HomePanel extends StatelessWidget {
     );
 
     final buttonsWidget = HomeButtons();
+
+    final switchLanguageWidget = SwitchLanguage(highContrast: true);
 
     return Scaffold(
       body: ThemedBackground(
@@ -53,6 +58,8 @@ class HomePanel extends StatelessWidget {
                     description,
                     const SizedBox(height: 100),
                     buttonsWidget,
+                    const SizedBox(height: 100),
+                    switchLanguageWidget,
                   ],
                 ),
       ),
