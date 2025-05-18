@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:lausanne_quest/l10n/app_localizations.dart';
-import 'package:lausanne_quest/l10n/local_cubit.dart';
 import 'package:lausanne_quest/widgets/home_buttons.dart';
 import 'package:lausanne_quest/widgets/lausanne_quest_title.dart';
 import 'package:lausanne_quest/widgets/switch_language.dart';
@@ -44,8 +41,13 @@ class HomePanel extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(child: Center(child: titleWidget)),
-                      Expanded(child: Center(child: description)),
+                      Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(child: Center(child: titleWidget)),
+                            Expanded(child: Center(child: description)),
+                          ]
+                      ),
                       Expanded(child: Center(child: buttonsWidget)),
                     ],
                   ),

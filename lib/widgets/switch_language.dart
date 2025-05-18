@@ -16,7 +16,6 @@ class SwitchLanguage extends StatelessWidget {
     return Center(
       child: Container(
         width: 240,
-        // color: Theme.of(context).colorScheme.onPrimary,
         padding: const EdgeInsets.all(8),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -34,9 +33,6 @@ class SwitchLanguage extends StatelessWidget {
             ),
             const SizedBox(height: 40),
             Switch(
-              // activeTrackColor: Colors.orange,
-              // inactiveTrackColor: Colors.blue,
-              // activeColor: Colors.red,
               value: context.read<LocaleCubit>().state == const Locale('fr'),
               onChanged: (value) {
                 final newLocale =

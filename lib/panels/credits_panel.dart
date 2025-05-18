@@ -61,9 +61,24 @@ class CreditsPanel extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        title,
-                        const SizedBox(height: 40),
-                        description,
+                        Expanded(  // wrap left column too
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              title,
+                              description,
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const SizedBox(height: 40),
+                              Center(child: contributors),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   )

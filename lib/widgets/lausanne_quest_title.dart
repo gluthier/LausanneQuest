@@ -7,8 +7,12 @@ class LausanneQuestTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
     return Column(
       children: [
+        isLandscape ? const SizedBox(height: 40) : const SizedBox(height: 0),
         Text(
           'Lausanne',
           textAlign: TextAlign.center,
@@ -19,13 +23,6 @@ class LausanneQuestTitle extends StatelessWidget {
                     : Theme.of(context).colorScheme.onSecondary,
             fontFamily: 'Insomnia',
             letterSpacing: 1.2,
-            // shadows: const [
-            //   Shadow(
-            //     blurRadius: 8.0,
-            //     color: Colors.black87,
-            //     offset: Offset(0, 0),
-            //   ),
-            // ],
           ),
         ),
         const SizedBox(height: 10),
@@ -36,13 +33,6 @@ class LausanneQuestTitle extends StatelessWidget {
             color: Color.fromARGB(255, 255, 0, 0),
             fontFamily: 'Insomnia',
             letterSpacing: 1.2,
-            // shadows: const [
-            //   Shadow(
-            //     blurRadius: 8.0,
-            //     color: Colors.black87,
-            //     offset: Offset(0, 0),
-            //   ),
-            // ],
           ),
         ),
       ],
